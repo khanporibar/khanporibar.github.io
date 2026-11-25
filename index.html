@@ -1,11 +1,23 @@
-<!DOCTYPE html><html lang="bn" class="hx-boot"><head><script id="hx-gfx-head">
+<!DOCTYPE html><html lang="bn" class="hx-boot"><head><script id="hx-adapt-head">
+/* অটো লেআউট: পিসি / ট্যাব / মোবাইল — পেজ আঁকার আগেই ঠিক হয়ে যায় */
+(function(){var R=document.documentElement;
+ var mq=window.matchMedia?matchMedia('(min-width:1024px)'):null;
+ function ui(){var pc=mq?mq.matches:innerWidth>=1024;R.setAttribute('data-ui',pc?'pc':(innerWidth>=700?'tab':'mobile'))}
+ ui();
+ if(mq){if(mq.addEventListener)mq.addEventListener('change',ui);else if(mq.addListener)mq.addListener(ui)}
+ addEventListener('resize',function(){clearTimeout(ui.t);ui.t=setTimeout(ui,120)},{passive:true});
+ addEventListener('orientationchange',function(){setTimeout(ui,200)});
+})();
+</script>
+<script id="hx-gfx-head">
 (function(){var R=document.documentElement,L=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
  function detect(){var a=L('hxgfxA');if(a=='n'||a=='p'||a=='u')return a;
   var m=navigator.deviceMemory,c=navigator.hardwareConcurrency||4,cn=navigator.connection,sd=cn&&cn.saveData,
   touch=window.matchMedia&&matchMedia('(pointer:coarse)').matches,ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
-  if(sd||(m&&m<=4)||c<=4)return 'n';
+  var et=cn&&cn.effectiveType;
+  if(sd||et=='slow-2g'||et=='2g'||(m&&m<=2)||c<=2||(m&&m<=4&&c<=4))return 'n';
   if(m&&m>=8&&c>=8)return 'u';
-  if(!m&&!touch)return 'u';
+  if(!m&&!touch)return c>=8?'u':'p';
   return 'p'}
  function eff(){var ch=L('hxgfx');return(ch=='n'||ch=='p'||ch=='u')?ch:detect()}
  window.__gfxDetect=detect;window.__gfxEff=eff;
@@ -4344,4 +4356,101 @@ setTimeout(function(){if(h.getBoundingClientRect().bottom<PAUSE)set(true)},800)}
 .tabs,[data-theme="light"] .tabs{position:static!important;background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
 </style>
 <!-- ===== শেষ ===== -->
+<style id="hx-adapt-css">
+/* ================= অটো লেআউট ================= */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html[data-ui="mobile"] main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+html[data-ui="mobile"] .tabs button,html[data-ui="tab"] .tabs button{min-height:44px}
+html[data-ui="mobile"] input:not([type=checkbox]):not([type=radio]):not([type=range]),html[data-ui="mobile"] select,html[data-ui="mobile"] textarea{font-size:16px}
+html[data-ui="tab"] main{max-width:920px;padding:0 20px}
+html[data-ui="tab"] header#hdr{max-width:none!important;width:min(880px,calc(100% - 40px))!important}
+html[data-ui="pc"] main{max-width:1240px;padding:0 28px}
+html[data-ui="pc"] header#hdr{max-width:none!important;width:min(1184px,calc(100% - 56px))!important}
+html[data-ui="pc"] .top,html[data-ui="tab"] .top{max-width:none!important;margin:0 0 10px!important}
+html[data-ui="pc"] #app:not(.hide){display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:24px;row-gap:0;align-items:start}
+html[data-ui="pc"] #app>*{grid-column:2;min-width:0}
+html[data-ui="pc"] #app>.tabs{grid-column:1!important;grid-row:1 / span 40;position:sticky!important;top:14px;display:flex;flex-direction:column;flex-wrap:nowrap;gap:6px;
+ overflow-x:hidden;overflow-y:auto;max-height:calc(100vh - 28px);margin:10px 0!important;padding:10px!important;border-radius:20px;background:var(--card)!important;border:1px solid var(--line);scrollbar-width:thin;cursor:default}
+html[data-ui="pc"] #app>.tabs button{flex:none!important;width:100%;text-align:left;justify-content:flex-start;white-space:normal;padding:12px 14px;border-radius:14px}
+html[data-ui="pc"] #app>.tabs .tarr{display:none!important}
+html[data-ui="pc"] dialog.hxd{width:min(92vw,460px)}
+html[data-ui="pc"] .card{padding:16px}
+
+/* ================= গ্রাফিক্স মোড =================
+   NORMAL (n): হালকা — ছবি ও হেডার আছে কিন্তু স্থির; ছায়া, ঝাপসা, অ্যানিমেশন বন্ধ
+   PRO    (p): সুষম — হেডারের দৃশ্য চলে (১৫fps), ঝাপসা কাচ, হালকা ছায়া
+   ULTRA  (u): সব চালু — মসৃণ ৬০fps অ্যানিমেশন, গভীর ছায়া, আলোর ঝলক, হোভার ইফেক্ট   */
+
+/* ---- NORMAL ---- */
+html[data-gfx="n"] *:not(.bd-confetti-piece):not([class*="spin"]):not([class*="load"]),
+html[data-gfx="n"] *:not(.bd-confetti-piece)::before,html[data-gfx="n"] *:not(.bd-confetti-piece)::after{
+ animation:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important;text-shadow:none!important}
+html[data-gfx="n"] *:not(img):not(video):not(.bd-confetti-piece){box-shadow:none!important;filter:none!important;transition-duration:.12s!important}
+html[data-gfx="n"] body::before,html[data-gfx="n"] body::after,html[data-gfx="n"] .rip{display:none!important}
+html[data-gfx="n"] body{background:var(--bg)!important;background-attachment:scroll!important}
+html[data-gfx="n"] header#hdr::before{display:none!important}
+html[data-gfx="n"] header#hdr{outline:2px solid rgb(var(--g2r) / .65);outline-offset:-2px;contain:layout paint style}
+html[data-gfx="n"] #hdr .scene{contain:paint}
+html[data-gfx="n"] .card,html[data-gfx="n"] .pend{content-visibility:auto;contain-intrinsic-size:auto 110px}
+html[data-gfx="n"] .gal figure{content-visibility:auto;contain-intrinsic-size:auto 230px}
+html[data-gfx="n"] .tabs{background:var(--bg)!important}
+html[data-gfx="n"][class] #tk#tk#tk#tk,html[data-gfx="n"][class] #tk#tk#tk#tk *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-gfx="n"] dialog::backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(3,6,18,.78)!important}
+
+/* ---- PRO ---- */
+html[data-gfx="p"] .card{box-shadow:0 8px 18px -12px rgba(0,0,0,.45)}
+html[data-gfx="p"] .card,html[data-gfx="p"] .pend{content-visibility:auto;contain-intrinsic-size:auto 110px}
+html[data-gfx="p"] .gal figure{content-visibility:auto;contain-intrinsic-size:auto 230px}
+html[data-gfx="p"] .tabs button{transition:transform .15s ease,background-color .2s ease}
+html[data-gfx="p"] .tabs button:active{transform:scale(.97)}
+
+/* ---- ULTRA ---- */
+html[data-gfx="u"]{scroll-behavior:smooth}
+html[data-gfx="u"] header#hdr .lfd,html[data-gfx="u"] header#hdr .cl{animation-timing-function:linear!important}
+html[data-gfx="u"] .tabs,html[data-gfx="u"] .bar{-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
+html[data-gfx="u"] button,html[data-gfx="u"] .card{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,background-color .25s ease,filter .25s ease}
+html[data-gfx="u"] .tabs button.on{box-shadow:0 10px 26px -10px rgb(var(--g2r) / .85)}
+html[data-gfx="u"] dialog{box-shadow:0 40px 100px -20px rgba(0,0,0,.7),0 0 80px -30px rgb(var(--g2r) / .8)}
+html[data-gfx="u"] header#hdr .ttl{text-shadow:0 2px 14px rgba(0,0,0,.7),0 0 26px rgb(var(--g2r) / .45)}
+@media(hover:hover) and (pointer:fine){
+ html[data-gfx="u"] .card:hover{transform:translateY(-3px);box-shadow:0 22px 44px -18px rgba(15,28,46,.55),0 0 0 1px rgb(var(--g2r) / .35)}
+ html[data-gfx="u"] .tabs button:hover{transform:translateY(-1px);filter:brightness(1.12)}
+ html[data-gfx="u"] button:not(.on):hover{filter:brightness(1.1)}
+}
+</style>
+<script id="hx-adapt-js">
+(function(){var R=document.documentElement,L=function(k){try{return localStorage.getItem(k)}catch(e){return null}},S=function(k,v){try{localStorage.setItem(k,v)}catch(e){}},D=function(k){try{localStorage.removeItem(k)}catch(e){}};
+ D('hxlow');D('hxlowA'); /* আগের লো-মোডের চিহ্ন মুছে ফেলা */
+ R.classList.remove('hx-low');
+ /* Normal মোডে হেডারের SVG অ্যানিমেশন থামে */
+ function svgPause(on){var v=document.querySelector('#hdr svg.hsc');if(!v)return;try{on?v.pauseAnimations():v.unpauseAnimations()}catch(e){}}
+ function sync(){svgPause(R.getAttribute('data-gfx')==='n')}
+ new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['data-gfx']});
+ /* ছবি: পরে লোড, আলাদা থ্রেডে ডিকোড */
+ function tune(root){(root.querySelectorAll?root.querySelectorAll('img:not([data-t])'):[]).forEach(function(i){i.dataset.t='1';if(!i.closest('#hdr')){if(!i.hasAttribute('loading'))i.loading='lazy';i.decoding='async'}})}
+ var orig=null,mon=null;
+ /* অটো মোডে স্ক্রলের সময় ফ্রেম মেপে ধীর হলে এক ধাপ নামানো (Ultra→Pro→Normal) */
+ function monitor(){
+  if(mon)mon.stop();
+  var ch=L('hxgfx');if(ch==='n'||ch==='p'||ch==='u')return;      /* হাতে বাছা থাকলে ছোঁব না */
+  if(R.getAttribute('data-gfx')==='n')return;
+  var act=false,last=0,tot=0,bad=0,rounds=0,idle=0,raf=0;
+  function fr(t){if(!act)return;
+   if(last&&!document.hidden){var d=t-last,lim=R.getAttribute('data-gfx')==='u'?25:34;if(d<250){tot++;if(d>lim)bad++}}
+   last=t;
+   if(tot>=80){var r=bad/tot;tot=bad=0;rounds++;
+    if(r>.35){var cur=R.getAttribute('data-gfx'),to=cur==='u'?'p':'n';S('hxgfxA',to);stop();if(orig)orig('a');monitor();return}
+    if(rounds>=4){stop();return}}
+   raf=requestAnimationFrame(fr)}
+  function on(){if(!act){act=true;last=0;raf=requestAnimationFrame(fr)}clearTimeout(idle);idle=setTimeout(function(){act=false;cancelAnimationFrame(raf)},500)}
+  function stop(){act=false;cancelAnimationFrame(raf);clearTimeout(idle);removeEventListener('scroll',on,true);mon=null}
+  addEventListener('scroll',on,{passive:true,capture:true});mon={stop:stop}}
+ /* "অটো" বাছলে আগের নামিয়ে-রাখা ধাপ মুছে নতুন করে ফোন মাপা */
+ function wrap(){if(window.hxSetGfx&&!window.hxSetGfx.__w){orig=window.hxSetGfx;var f=function(c){if(c==='a'){D('hxgfxA');D('hxgfxP')}orig(c);setTimeout(monitor,0)};f.__w=1;window.hxSetGfx=f}}
+ function boot(){tune(document);
+  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)tune(n)})})}).observe(document.body,{childList:true,subtree:true});
+  wrap();sync();monitor()}
+ if(document.body)boot();else addEventListener('DOMContentLoaded',boot);
+})();
+</script>
 </body></html>
