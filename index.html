@@ -1898,7 +1898,7 @@ function kidsHtml(p){if(!p.k.length)return '';const a=p.g=='m'?sps(p):[];
  return '<div style="margin-top:4px">'+a.map((w,i)=>blk(`${TL('সন্তান','Children')} · <b data-ne="${esc(ne[i]||'')}">${esc(w)}</b>`,grp[i])).join('')+blk(TL('অন্যান্য (মা বাছাই করা নেই)','Others (mother not set)'),oth)+'</div>'}
 function momSel(p){const a=p.par&&p.par.g=='m'?sps(p.par):[];if(a.length<2)return '';const cur=typeof p.mo=='number'?p.mo:-1;
  return `<div class="note">${TL('মা (কোন স্ত্রীর সন্তান) বেছে নিন','Mother (which wife) — choose')}</div><select id="emo"><option value="-1" ${cur<0?'selected':''}>${TL('জানা নেই','Unknown')}</option>${a.map((w,i)=>`<option value="${i}" ${cur==i?'selected':''}>${esc(ordB(i)+' স্ত্রী: '+w)}</option>`).join('')}</select>`}
-function fitLen(){document.querySelectorAll('#tree .sl,#tree .ml').forEach(e=>{const t=e.textContent||'';e.style.setProperty('--len',Math.max(1,[...t].length)*(/[\u0980-\u09FF]/.test(t)?.5:.56))});document.querySelectorAll('#tree .nm b').forEach(e=>{const t=e.textContent||'';e.style.setProperty('--nl',Math.max(1,[...t].length)*(/[\u0980-\u09FF]/.test(t)?.52:.65))})}
+function fitLen(){document.querySelectorAll('#tree .bl').forEach(e=>{const t=e.textContent||'';e.style.setProperty('--bl',Math.max(1,[...t].length)*.54)});document.querySelectorAll('#tree .sl,#tree .ml').forEach(e=>{const t=e.textContent||'';e.style.setProperty('--len',Math.max(1,[...t].length)*(/[\u0980-\u09FF]/.test(t)?.5:.56))});document.querySelectorAll('#tree .nm b').forEach(e=>{const t=e.textContent||'';e.style.setProperty('--nl',Math.max(1,[...t].length)*(/[\u0980-\u09FF]/.test(t)?.52:.65))})}
 function el(p){const li=document.createElement('li'),has=p.k.length,sp=p.g=='m'?'স্ত্রী':'স্বামী',mo=momOf(p),bd=p.d?'মৃত্যু '+esc(p.d):bdv(p)?'জন্ম '+esc(bdv(p)):'';
  const sm=(bd?`<span class="bl">${bd}</span>`:'')+(p.s?`<span class="sl">${sp}: <span data-ne="${esc(p.se||'')}">${esc(p.s)}</span></span>`:'');
  li.innerHTML=`<div class="n${p.g=='f'?' f':''}${p.s?' hs':''}" data-id="${p.id}">${has?'<button class="tg">−</button>':'<span class="tg"></span>'}<span class="av2" data-pid="${p.id}" data-ne="${esc(ini2(p))}">${avInner(p)}</span><div class="nm"><b data-ne="${esc(p.ne||'')}">${esc(p.n)}</b><small>${sm}</small></div>${has?'<span class="badge" data-ne="Kids '+p.k.length+'">সন্তান '+bn(p.k.length)+' জন</span>':''}</div>`;
@@ -3667,8 +3667,8 @@ dialog{overscroll-behavior:contain}
 #tree .n>.badge{top:32px!important;bottom:auto!important;right:12px}
 #tree .n.hs:has(>.badge){padding-bottom:9px!important}
 #tree .n:has(>.badge) .nm small:not(:has(.bl)) .sl{padding-right:92px}
-/* ছোট স্ক্রিনে (৩৬০dp) জন্ম/মৃত্যুর লাইন "সন্তান N জন" ব্যাজের নিচে চাপা পড়ত: ব্যাজের জায়গা ছেড়ে দিয়ে লাইন লম্বা হলে ভেঙে নামবে */
-#tree .n:has(>.badge) .nm small .bl{white-space:normal;padding-right:92px;box-sizing:border-box}
+/* জন্ম/মৃত্যুর লাইন সবসময় এক লাইনে: "সন্তান N জন" ব্যাজের জায়গা বাদ রেখে বাকি জায়গায় লেখা ঠিকঠাক বসে, দরকারে অক্ষর ছোট হয় (৩৬০dp-এও) */
+#tree .n:has(>.badge) .nm small .bl{white-space:nowrap;padding-right:76px;box-sizing:border-box;font-size:clamp(8px,calc((100cqw - 76px) / var(--bl,12)),1em)}
 .xmap2{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:linear-gradient(135deg,#2d8cff,#7a5cff);color:#fff!important;text-decoration:none!important;font-size:.9em;font-weight:700;box-shadow:0 4px 14px -4px rgba(80,120,255,.7)}
 .xmap2 svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .gpsw{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 6px}
