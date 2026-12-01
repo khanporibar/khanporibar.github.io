@@ -982,6 +982,19 @@ box-shadow:0 6px 14px -8px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.32)}
 .in{color:#16a34a}.out{color:#dc2626}
 .xfr{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(127,127,127,.2)}.xfr>div{flex:1;min-width:0}.xfr small{display:block}.xfr>span{font-weight:700;white-space:nowrap}
 .xan .bdi{filter:none}
+
+/* ===== বিবাহবার্ষিকী বক্স: ট্যাপে খোলা/বন্ধ ===== */
+.xan .xanh{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;outline:none}
+.xan .xanh:focus-visible{box-shadow:inset 0 0 0 2px rgba(251,191,36,.7);border-radius:18px}
+.xan .xanc{margin-left:auto;flex:none;font-size:22px;line-height:1;opacity:.75;transform:rotate(0);transition:transform .3s cubic-bezier(.2,.9,.3,1)}
+.xan.open .xanc{transform:rotate(90deg)}
+.xan .xanw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.2,.9,.3,1)}
+.xan.open .xanw{grid-template-rows:1fr}
+.xan .xi{overflow:hidden;min-height:0}
+.xan:not(.open) .xi{visibility:hidden;transition:visibility 0s .32s}
+.xan.open .xi{visibility:visible}
+.xan:not(.open) .bdh{padding-bottom:10px}
+@media (prefers-reduced-motion:reduce){.xan .xanw,.xan .xanc{transition:none}}
 </style>
 <style id="hdr-fix">
 /* শিরোনামের পেছনের কালো/নীল ছায়া সরানো: স্ক্রিম আর টেক্সট-শ্যাডো বাদ, শুধু হালকা সরু আউটলাইন-ছায়া */
@@ -1005,6 +1018,7 @@ header#hdr .ttl{filter:drop-shadow(0 1px 1.5px rgba(0,30,80,.55))}
 #ltpop button.sel{border-color:var(--g2);background:rgb(var(--g2r) / .22)}
 #ltpop button.sel b{opacity:1}
 /* Mode: everything off EXCEPT the header */
+html.lite header#hdr,html.lite header#hdr *,html.lite header#hdr *::before,html.lite header#hdr *::after{animation:none!important}
 html.lite2 *:not(header#hdr):not(header#hdr *):not(.bd-confetti-piece),html.lite2 *:not(header#hdr):not(header#hdr *):not(.bd-confetti-piece)::before,html.lite2 *:not(header#hdr):not(header#hdr *):not(.bd-confetti-piece)::after{animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
 html.lite2 body::before,html.lite2 body::after,html.lite2 .rip{display:none!important}
 html.lite2 .bar,html.lite2 .stats div,html.lite2 .pend,html.lite2 .n,html.lite2 .card,html.lite2 dialog,html.lite2 .tabs{box-shadow:none!important}
@@ -1752,24 +1766,24 @@ async function prBars(force){const el=$('onlbars');if(!el)return;const n=PR.rng,
  e2.innerHTML=days.map((d,k)=>`<div data-k="${k}"${k==PR.sel?' class="sel"':''}><span style="opacity:.8">${prN(cs[k])}</span><b style="height:${Math.max(4,Math.round(cs[k]/mx*64))}px"></b><span style="opacity:.6;margin-top:4px">${n>7?((n-1-k)%5==0?prN(d.getDate()):''):W[d.getDay()]}</span></div>`).join('');
  if(PR.sel>=0)prFill()}
 async function prLoadRec(){if(!prSee())return;try{const sn=await getDocs(query(collection(db,'presence'),orderBy('at','desc'),limit(40)));PR.rec=sn.docs.map(prMap)}catch(e){PR.rec=PR.rec||[]}const d=$('onld');if(d&&d.open)prFill()}
-function prOpen(){const d=prDlg();prFill(true);prLoadRec();if(!d.open)d.showModal()}
+function prOpen(){const d=prDlg();prFill(true);if(!PR.ready)prLoadRec();if(!d.open)d.showModal()}
 function prAdmSync(){const bx=$('presbox');if(!bx)return;const on=PR.mode!='off',ca=$('prm-on'),cl=$('prm-all'),n=$('prmn');if(ca)ca.checked=on;if(cl){cl.checked=PR.mode=='all';cl.disabled=!on}const w=$('prm-allw');if(w)w.style.opacity=on?'':'.45';
  if(n){n.textContent=PR.mode=='off'?'⛔ এখন বন্ধ: কেউ দেখছে না।':PR.mode=='own'?'✅ চালু · শুধু আপনি দেখছেন।':'✅ চালু · সবাই কে কখন একটিভ ছিল দেখতে পাচ্ছে। গ্রাফ দেখতে পাবেন মালিক আর যাকে "📊 একটিভ গ্রাফ" পারমিশন দেবেন।';n.style.color=PR.mode=='off'?'var(--text-danger,#f87171)':'var(--text-success,#34d399)'}}
 function prBeat(u,force){if(!u||PR.mode=='off'||(document.hidden&&!force))return;const now=Date.now();if(!force&&now-PR.last<90000)return;PR.last=now;const nm=(u.displayName||(u.email||'').split('@')[0]||'Member').slice(0,80);
  setDoc(doc(db,'presence',u.uid),{n:nm,at:serverTimestamp(),hide:false},{merge:true}).catch(e=>{console.error('presence write',e);PR.err=(e&&e.code)||'error';prRender()});
  const day=prDay(),k='hxpDay_'+u.uid;let last='';try{last=localStorage.getItem(k)||''}catch(e){}
  if(last!==day){try{localStorage.setItem(k,day)}catch(e){}setDoc(doc(db,'visits',day),{u:{[u.uid]:nm}},{merge:true}).catch(()=>{try{localStorage.removeItem(k)}catch(e){}})}}
-function presenceStart(u){PR.u=u;PR.docs=[];PR.rec=null;PR.days=null;PR.ready=false;PR.last=0;try{const m0=localStorage.getItem('hxPresMode');PR.mode=(m0=='own'||m0=='off')?m0:'all'}catch(e){PR.mode='all'}
+function presenceStart(u){PR.u=u;PR.docs=[];PR.rec=null;try{const c0=JSON.parse(localStorage.getItem('hxPresRec')||'null');if(Array.isArray(c0))PR.rec=c0.map(a=>({id:a[0],n:a[1],ms:a[2]}))}catch(e){}PR.days=null;PR.ready=false;PR.last=0;try{const m0=localStorage.getItem('hxPresMode');PR.mode=(m0=='own'||m0=='off')?m0:'all'}catch(e){PR.mode='all'}
  let ul=null;
  const stopL=()=>{if(ul){ul();ul=null}},
  startL=()=>{if(ul||!prSee()||document.hidden)return;
-  ul=onSnapshot(query(collection(db,'presence'),where('at','>',new Date(Date.now()-600000))),sn=>{if(sn.metadata.fromCache&&!sn.docs.length&&!PR.ready)return;PR.docs=sn.docs.map(prMap);PR.ready=true;PR.err='';prRender()},e=>{console.error('presence listen',e);PR.docs=[];PR.ready=false;PR.err=(e&&e.code)||'error';prRender()})},
+  ul=onSnapshot(query(collection(db,'presence'),orderBy('at','desc'),limit(40)),sn=>{if(sn.metadata.fromCache&&!sn.docs.length&&!PR.ready)return;const L=sn.docs.map(prMap);PR.docs=L;PR.rec=L;PR.ready=true;PR.err='';if(!sn.metadata.fromCache){try{localStorage.setItem('hxPresRec',JSON.stringify(L.map(d=>[d.id,d.n,d.ms])))}catch(e){}}prRender()},e=>{console.error('presence listen',e);PR.docs=[];PR.ready=false;PR.err=(e&&e.code)||'error';prRender()})},
  apply=()=>{if(prSee()&&!document.hidden)startL();else stopL();if(!prSee()){PR.docs=[];PR.ready=false}prRender()};
  unsub.push(onSnapshot(doc(db,'history','pres'),s=>{const m=s.exists()?s.data().m:'all';PR.mode=(m=='own'||m=='off')?m:'all';try{localStorage.setItem('hxPresMode',PR.mode)}catch(e){}apply();prAdmSync();prBeat(u,false)},()=>{}));
  apply();prBeat(u,false);
  const t1=setInterval(()=>prBeat(u),120000),t2=setInterval(()=>{if(!document.hidden&&prSee())prRender()},60000),vc=()=>{apply();if(!document.hidden&&Date.now()-PR.last>60000)prBeat(u,true)};document.addEventListener('visibilitychange',vc);
  unsub.push(()=>{clearInterval(t1);clearInterval(t2);document.removeEventListener('visibilitychange',vc);stopL();PR.docs=[];PR.u=null;const b=$('onl');if(b)b.innerHTML=''})}
-const authCb=async u=>{unsub.forEach(f=>f());unsub=[];me=u;if(!u){window.__fastOk=false;try{localStorage.removeItem('khanFastU')}catch(e){}myClaim=null;claims=[];people=[];map={};roots=[];sug=[];usr=[];areq=[];preq=[];avs={};avsF={};ntc=[];ntcAll=[];polls=[];chs={};dU=[];hist=null;curChat=null;isAdm=false;isOwn=false;myPerms={};window.__isAdm=false;dispatchEvent(new Event('hxadm'));window._psig='';try{$('tree').innerHTML='';$('chat').classList.add('hide');$('t2').classList.add('hide');tab(1)}catch(e){}gate('login');return}
+const authCb=async u=>{unsub.forEach(f=>f());unsub=[];me=u;if(!u){window.__fastOk=false;try{localStorage.removeItem('khanFastU');localStorage.removeItem('hxPresRec')}catch(e){}myClaim=null;claims=[];people=[];map={};roots=[];sug=[];usr=[];areq=[];preq=[];avs={};avsF={};ntc=[];ntcAll=[];polls=[];chs={};dU=[];hist=null;curChat=null;isAdm=false;isOwn=false;myPerms={};window.__isAdm=false;dispatchEvent(new Event('hxadm'));window._psig='';try{$('tree').innerHTML='';$('chat').classList.add('hide');$('t2').classList.add('hide');tab(1)}catch(e){}gate('login');return}
  const ref=doc(db,'users',u.uid);let s=null,fast=false;try{const c=await getDocFromCache(ref);if(c.exists()&&c.data().status=='approved'&&(u.email!==OWNER||c.data().admin)){s=c;fast=true}}catch(e){}
  if(u.__fast&&(!s||me!==u))return;
  if(!s)s=await getDoc(ref);
@@ -2604,8 +2618,13 @@ function xAnn(){let box=$('anb');if(!box){const bd=$('bd');if(!bd)return;box=doc
   const st=df==0?['আজ 💍','Today 💍']:df>0?[bn(df)+' দিন পরে',df+(df==1?' day left':' days left')]:[bn(-df)+' দিন আগে',(-df)+(df==-1?' day ago':' days ago')];
   const ag=yrs>0?[bn(yrs)+' বছর পূর্ণ',yrs+' years']:null;
   return `<div class="bdr${df==0?' td':df<0?' ps':''}" data-id="${x.p.id}"><span class="av2" data-pid="${x.p.id}" data-ne="${esc(ini2(x.p))}">${avInner(x.p)}</span><div class="bdm"><b data-ne="${esc(x.p.ne||'')}">${esc(x.p.n)}</b><small data-ne="${esc(x.p.se||'')}">${esc(sps(x.p).join(' • '))}</small>${ag?`<small data-ne="${ag[1]}">${ag[0]}</small>`:''}<em data-ne="${st[1]}">${st[0]}</em></div><div class="bdd"><i>${bn(x.dd)}</i><u data-ne="${xME[m-1].slice(0,3)}">${xMB[m-1]}</u></div></div>`};
- box.innerHTML=L.length?`<div class="bdc xan"><div class="bdh"><span class="bdi">💍</span><div class="bdt"><b data-ne="Wedding anniversaries this month">এ মাসের বিবাহবার্ষিকী</b><small data-ne="${xME[m-1]} • ${L.length}">${xMB[m-1]} • ${bn(L.length)} জোড়া</small></div></div><div class="bdl">${L.map(row).join('')}</div></div>`:'';
- box.onclick=e=>{const r=e.target.closest('.bdr');if(r&&!e.target.closest('.av2')&&map[r.dataset.id])show(map[r.dataset.id])}}
+ const xo=!!window.__xanOpen;
+ box.innerHTML=L.length?`<div class="bdc xan${xo?' open':''}"><div class="bdh xanh" role="button" tabindex="0" aria-expanded="${xo}"><span class="bdi">💍</span><div class="bdt"><b data-ne="Wedding anniversaries this month">এ মাসের বিবাহবার্ষিকী</b><small data-ne="${xME[m-1]} • ${L.length} ${L.length==1?'couple':'couples'}">${xMB[m-1]} • ${bn(L.length)} কাপল</small></div><span class="xanc" aria-hidden="true">›</span></div><div class="xanw"><div class="xi"><div class="bdl">${L.map(row).join('')}</div></div></div></div>`:'';
+ box.onclick=e=>{const h=e.target.closest('.xanh');if(h){xanSet(!window.__xanOpen);return}const r=e.target.closest('.bdr');if(r&&!e.target.closest('.av2')&&map[r.dataset.id])show(map[r.dataset.id])};
+ box.onkeydown=e=>{if((e.key=='Enter'||e.key==' ')&&e.target.closest('.xanh')){e.preventDefault();xanSet(!window.__xanOpen)}}}
+/* বিবাহবার্ষিকী বক্স: ট্যাপে খোলে/বন্ধ হয়; অ্যাপ থেকে বের হলে বা রিফ্রেশ দিলে অটো বন্ধ */
+function xanSet(v){window.__xanOpen=!!v;const c=document.querySelector('#anb .xan');if(!c)return;c.classList.toggle('open',!!v);const h=c.querySelector('.xanh');if(h)h.setAttribute('aria-expanded',String(!!v))}
+if(!window.__xanBound){window.__xanBound=1;document.addEventListener('visibilitychange',()=>{if(document.hidden)xanSet(false)});addEventListener('pagehide',()=>xanSet(false))}
 
 /* ---- ৯. সার্চে হাইলাইট ---- */
 function xUnmark(){document.querySelectorAll('#tree .nm b mark').forEach(m=>{const b=m.parentElement;if(b)b.textContent=b.textContent})}
@@ -3585,6 +3604,7 @@ pose(r,{u:0,pitch:7,sx:1,sy:.97,hx:0,hy:0,ha:0,fx:1.5,fy:0,head:34+7*Math.sin(t*
 let last=0,clock=0;
 function tick(ts){
 requestAnimationFrame(tick);
+if(document.documentElement.getAttribute('data-gfx')==='n'&&ts-last<40)return;
 const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
 if(document.hidden||H.dataset.tod!=='night'||off.has('rabbit')||document.documentElement.classList.contains('lite')||document.documentElement.classList.contains('hdr-off')||(mq&&mq.matches))return;
 clock+=dt;
@@ -3647,6 +3667,8 @@ dialog{overscroll-behavior:contain}
 #tree .n>.badge{top:32px!important;bottom:auto!important;right:12px}
 #tree .n.hs:has(>.badge){padding-bottom:9px!important}
 #tree .n:has(>.badge) .nm small:not(:has(.bl)) .sl{padding-right:92px}
+/* ছোট স্ক্রিনে (৩৬০dp) জন্ম/মৃত্যুর লাইন "সন্তান N জন" ব্যাজের নিচে চাপা পড়ত: ব্যাজের জায়গা ছেড়ে দিয়ে লাইন লম্বা হলে ভেঙে নামবে */
+#tree .n:has(>.badge) .nm small .bl{white-space:normal;padding-right:92px;box-sizing:border-box}
 .xmap2{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:linear-gradient(135deg,#2d8cff,#7a5cff);color:#fff!important;text-decoration:none!important;font-size:.9em;font-weight:700;box-shadow:0 4px 14px -4px rgba(80,120,255,.7)}
 .xmap2 svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .gpsw{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 6px}
@@ -4347,7 +4369,7 @@ if(document.body)init();else addEventListener('DOMContentLoaded',init);
 </script>
 <style id="gt-perf-css">#hdr.gtp,#hdr.gtp *{animation-play-state:paused!important}</style>
 <script id="gt-perf">(function(){var h=document.getElementById('hdr');if(!h)return;var sv=h.querySelector('svg.hsc'),PAUSE=40,RESUME=-500,off=false,last=window.scrollY,tk=false;
-function set(v){if(v===off)return;off=v;h.classList.toggle('gtp',v);try{if(sv)v?sv.pauseAnimations():sv.unpauseAnimations()}catch(_){}}
+function set(v){if(v===off)return;off=v;h.classList.toggle('gtp',v);try{if(sv)v||document.documentElement.classList.contains('lite')?sv.pauseAnimations():sv.unpauseAnimations()}catch(_){}}
 function run(){tk=false;var y=window.scrollY,d=y-last,bt=h.getBoundingClientRect().bottom;last=y;
  if(d>0){if(bt<PAUSE)set(true)}else if(d<0){if(bt>RESUME)set(false)}}
 addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(run)}},{passive:true});
@@ -4377,14 +4399,16 @@ html[data-ui="pc"] dialog.hxd{width:min(92vw,460px)}
 html[data-ui="pc"] .card{padding:16px}
 
 /* ================= গ্রাফিক্স মোড =================
-   NORMAL (n): হালকা — ছবি ও হেডার আছে কিন্তু স্থির; ছায়া, ঝাপসা, অ্যানিমেশন বন্ধ
+   NORMAL (n): হালকা — ছায়া, ঝাপসা ও হেডার বাদে বাকি অ্যানিমেশন বন্ধ; হেডার শুধু অ্যানিমেশন মেনুর "সব বন্ধ" দিলে থামে
    PRO    (p): সুষম — হেডারের দৃশ্য চলে (১৫fps), ঝাপসা কাচ, হালকা ছায়া
    ULTRA  (u): সব চালু — মসৃণ ৬০fps অ্যানিমেশন, গভীর ছায়া, আলোর ঝলক, হোভার ইফেক্ট   */
 
 /* ---- NORMAL ---- */
 html[data-gfx="n"] *:not(.bd-confetti-piece):not([class*="spin"]):not([class*="load"]),
 html[data-gfx="n"] *:not(.bd-confetti-piece)::before,html[data-gfx="n"] *:not(.bd-confetti-piece)::after{
- animation:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important;text-shadow:none!important}
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important;text-shadow:none!important}
+html[data-gfx="n"] *:not(header#hdr):not(header#hdr *):not(.bd-confetti-piece):not([class*="spin"]):not([class*="load"]),
+html[data-gfx="n"] *:not(header#hdr):not(header#hdr *):not(.bd-confetti-piece)::before,html[data-gfx="n"] *:not(header#hdr):not(header#hdr *):not(.bd-confetti-piece)::after{animation:none!important}
 html[data-gfx="n"] *:not(img):not(video):not(.bd-confetti-piece){box-shadow:none!important;filter:none!important;transition-duration:.12s!important}
 html[data-gfx="n"] body::before,html[data-gfx="n"] body::after,html[data-gfx="n"] .rip{display:none!important}
 html[data-gfx="n"] body{background:var(--bg)!important;background-attachment:scroll!important}
@@ -4396,6 +4420,11 @@ html[data-gfx="n"] .gal figure{content-visibility:auto;contain-intrinsic-size:au
 html[data-gfx="n"] .tabs{background:var(--bg)!important}
 html[data-gfx="n"][class] #tk#tk#tk#tk,html[data-gfx="n"][class] #tk#tk#tk#tk *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html[data-gfx="n"] dialog::backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(3,6,18,.78)!important}
+/* NORMAL: হেডার চলে, কিন্তু ছোট ঝিকিমিকি/জোনাকি/আলোর ঝলক কম ঘন ঘন আঁকা হয় (~৮-১০fps) — চোখে প্রায় ধরা পড়ে না, রেন্ডারিং অনেক কমে */
+html[data-gfx="n"] header#hdr .tw{animation-timing-function:steps(12,end)!important}
+html[data-gfx="n"] header#hdr .ffm{animation-timing-function:steps(18,end)!important}
+html[data-gfx="n"] header#hdr .gln{animation-timing-function:steps(13,end)!important}
+html[data-gfx="n"] body,html[data-gfx="n"] button,html[data-gfx="n"] .card{text-rendering:optimizeSpeed}
 
 /* ---- PRO ---- */
 html[data-gfx="p"] .card{box-shadow:0 8px 18px -12px rgba(0,0,0,.45)}
@@ -4422,10 +4451,10 @@ html[data-gfx="u"] header#hdr .ttl{text-shadow:0 2px 14px rgba(0,0,0,.7),0 0 26p
 (function(){var R=document.documentElement,L=function(k){try{return localStorage.getItem(k)}catch(e){return null}},S=function(k,v){try{localStorage.setItem(k,v)}catch(e){}},D=function(k){try{localStorage.removeItem(k)}catch(e){}};
  D('hxlow');D('hxlowA'); /* আগের লো-মোডের চিহ্ন মুছে ফেলা */
  R.classList.remove('hx-low');
- /* Normal মোডে হেডারের SVG অ্যানিমেশন থামে */
+ /* হেডারের SVG অ্যানিমেশন শুধু অ্যানিমেশন মেনুর "সব বন্ধ" দিলে থামে (গ্রাফিক্স মোডে নয়) */
  function svgPause(on){var v=document.querySelector('#hdr svg.hsc');if(!v)return;try{on?v.pauseAnimations():v.unpauseAnimations()}catch(e){}}
- function sync(){svgPause(R.getAttribute('data-gfx')==='n')}
- new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['data-gfx']});
+ function sync(){svgPause(R.classList.contains('lite'))}
+ new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['class']});sync();
  /* ছবি: পরে লোড, আলাদা থ্রেডে ডিকোড */
  function tune(root){(root.querySelectorAll?root.querySelectorAll('img:not([data-t])'):[]).forEach(function(i){i.dataset.t='1';if(!i.closest('#hdr')){if(!i.hasAttribute('loading'))i.loading='lazy';i.decoding='async'}})}
  var orig=null,mon=null;
