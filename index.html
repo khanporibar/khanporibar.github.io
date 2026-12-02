@@ -41,7 +41,7 @@ try{var j=JSON.parse(localStorage.getItem('hxfont')||'null');if(j)apply(j)}catch
 var st=document.createElement('style');st.id='hxf-css';st.textContent='html[data-hxf] button,html[data-hxf] input,html[data-hxf] select,html[data-hxf] textarea,html[data-hxf] dialog{font-family:inherit}';(document.head||R).appendChild(st)})();
 </script>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>খান পরিবারের বংশবৃক্ষ</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#070b1a"><meta name="color-scheme" content="dark"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="খান পরিবার"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" type="image/svg+xml" href="favicon.svg?v=3"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
-<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com"><link rel="dns-prefetch" href="https://securetoken.googleapis.com"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet"></noscript><style>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com"><link rel="dns-prefetch" href="https://securetoken.googleapis.com"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript></noscript><style>
 :root{--bg:#f6f3ea;--card:#fff;--ink:#1d2b22;--mut:#6b7a70;--g:#1f6b45;--g2:#2e8b5a;--gold:#c9a227;--boy:#2f6fb5;--girl:#d4568a;--line:#d9d3c0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a15;--card:#1c2822;--ink:#eaf1ec;--mut:#98a89d;--g:#3aa56f;--g2:#4cbd83;--line:#33443a;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#121a15;--card:#1c2822;--ink:#eaf1ec;--mut:#98a89d;--g:#3aa56f;--g2:#4cbd83;--line:#33443a;color-scheme:dark}
@@ -995,6 +995,8 @@ box-shadow:0 6px 14px -8px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.32)}
 .xan.open .xi{visibility:visible}
 .xan:not(.open) .bdh{padding-bottom:10px}
 @media (prefers-reduced-motion:reduce){.xan .xanw,.xan .xanc{transition:none}}
+/* ইংরেজি ভার্সনে পরিবার অংশে বাবা/মায়ের নামের পাশের পেনসিল বাটন লুকানো (নাম ঢেকে যাচ্ছিল) */
+#pne.penb{display:none!important}
 </style>
 <style id="hdr-fix">
 /* শিরোনামের পেছনের কালো/নীল ছায়া সরানো: স্ক্রিম আর টেক্সট-শ্যাডো বাদ, শুধু হালকা সরু আউটলাইন-ছায়া */
@@ -1060,7 +1062,26 @@ dialog.pik .pit{display:flex;align-items:center;justify-content:space-between;ga
 dialog.pdk .pda button.dng{color:#ff8a8a;border-color:rgba(255,120,120,.4)}
 </style>
 </head><script>(function(){var r=document.documentElement;r.classList.add('boot','bootm');var d=0,m=0,go=function(){if(d)return;d=1;r.classList.remove('boot')},showMain=function(){if(m)return;m=1;r.classList.remove('bootm')},raf=window.requestAnimationFrame||function(f){setTimeout(f,16)},afterLoad=function(){raf(function(){raf(function(){setTimeout(showMain,150);(window.requestIdleCallback||function(f){setTimeout(f,300)})(function(){setTimeout(go,500)},{timeout:2500})})})};if(document.readyState==='complete')afterLoad();else addEventListener('load',afterLoad);setTimeout(showMain,2200);setTimeout(go,5000)})();</script>
-<body><style id="dgi">
+<body><script>
+/* স্টার্টআপ মাপার যন্ত্র: ঠিকানার শেষে ?perf লিখে অ্যাপ খুললে নিচে সময়ের তালিকা দেখায়। বন্ধ করতে ?perf=0 */
+(function(){var M=[];window.hxMark=function(n){M.push([n,Math.round(performance.now())])};
+var on=false;try{if(/[?&]perf=0/.test(location.search))localStorage.removeItem('hxPerf');else if(/[?&]perf/.test(location.search))localStorage.setItem('hxPerf','1');on=localStorage.getItem('hxPerf')==='1'}catch(e){}
+if(!on)return;
+var lt=0,ln=0,lm=0;try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){lt+=e.duration;ln++;if(e.duration>lm)lm=e.duration})}).observe({type:'longtask',buffered:true})}catch(e){}
+function mk(){var nav=performance.getEntriesByType('navigation')[0]||{},r=[];
+ if(nav.responseEnd)r.push(['পেজ ডাউনলোড',nav.responseEnd]);if(nav.domContentLoadedEventEnd)r.push(['ডম তৈরি',nav.domContentLoadedEventEnd]);
+ performance.getEntriesByType('paint').forEach(function(p){r.push([p.name=='first-paint'?'প্রথম রং':'প্রথম লেখা/ছবি',p.startTime])});
+ M.forEach(function(m){r.push([m[0],m[1]])});
+ if(nav.loadEventEnd)r.push(['পেজ লোড শেষ',nav.loadEventEnd]);
+ r.sort(function(a,b){return a[1]-b[1]});return r}
+function draw(){var d=document.getElementById('hxperf');if(!d){d=document.createElement('div');d.id='hxperf';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483647;background:rgba(0,0,0,.88);color:#9fe;font:11px/1.5 monospace;padding:8px 10px;border-radius:10px;max-height:55vh;overflow:auto;white-space:pre-wrap';document.body.appendChild(d)}
+ var h=mk().map(function(x){return Math.round(x[1])+' ms  '+x[0]}).join('\n');
+ h+='\n---\nভারী কাজ (৫০ms+): '+ln+' বার, মোট '+Math.round(lt)+' ms, সবচেয়ে বড় '+Math.round(lm)+' ms';
+ h+='\nর‍্যাম: '+(navigator.deviceMemory||'?')+' GB, কোর: '+(navigator.hardwareConcurrency||'?')+', গ্রাফিক্স: '+(document.documentElement.getAttribute('data-gfx')||'?');
+ d.textContent=h;var b=document.createElement('button');b.textContent='আপডেট';b.style.cssText='margin:6px 8px 0 0';b.onclick=draw;var c=document.createElement('button');c.textContent='বন্ধ';c.onclick=function(){d.remove()};d.appendChild(document.createElement('br'));d.appendChild(b);d.appendChild(c)}
+addEventListener('load',function(){setTimeout(draw,6000)})})();
+</script>
+<style id="dgi">
 .ei{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-inline-end:.4em;flex:none}
 .ei:last-child{margin-inline-end:0}
 .ei svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -1797,7 +1818,7 @@ function presenceStart(u){PR.u=u;PR.docs=[];PR.rec=null;try{const c0=JSON.parse(
  apply();prBeat(u,false);
  const t1=setInterval(()=>prBeat(u),120000),t2=setInterval(()=>{if(!document.hidden&&prSee())prRender()},60000),vc=()=>{apply();if(!document.hidden&&Date.now()-PR.last>60000)prBeat(u,true)};document.addEventListener('visibilitychange',vc);
  unsub.push(()=>{clearInterval(t1);clearInterval(t2);document.removeEventListener('visibilitychange',vc);stopL();PR.docs=[];PR.u=null;const b=$('onl');if(b)b.innerHTML=''})}
-const authCb=async u=>{unsub.forEach(f=>f());unsub=[];me=u;if(!u){window.__fastOk=false;try{localStorage.removeItem('khanFastU');localStorage.removeItem('hxPresRec')}catch(e){}myClaim=null;claims=[];people=[];map={};roots=[];sug=[];usr=[];areq=[];preq=[];avs={};avsF={};ntc=[];ntcAll=[];polls=[];chs={};dU=[];hist=null;curChat=null;isAdm=false;isOwn=false;myPerms={};window.__isAdm=false;dispatchEvent(new Event('hxadm'));window._psig='';try{$('tree').innerHTML='';$('chat').classList.add('hide');$('t2').classList.add('hide');tab(1)}catch(e){}gate('login');return}
+const authCb=async u=>{try{hxMark('auth ready')}catch(e){}unsub.forEach(f=>f());unsub=[];me=u;if(!u){window.__fastOk=false;try{localStorage.removeItem('khanFastU');localStorage.removeItem('hxPresRec')}catch(e){}myClaim=null;claims=[];people=[];map={};roots=[];sug=[];usr=[];areq=[];preq=[];avs={};avsF={};ntc=[];ntcAll=[];polls=[];chs={};dU=[];hist=null;curChat=null;isAdm=false;isOwn=false;myPerms={};window.__isAdm=false;dispatchEvent(new Event('hxadm'));window._psig='';try{$('tree').innerHTML='';$('chat').classList.add('hide');$('t2').classList.add('hide');tab(1)}catch(e){}gate('login');return}
  const ref=doc(db,'users',u.uid);let s=null,fast=false;try{const c=await getDocFromCache(ref);if(c.exists()&&c.data().status=='approved'&&(u.email!==OWNER||c.data().admin)){s=c;fast=true}}catch(e){}
  if(u.__fast&&(!s||me!==u))return;
  if(!s)s=await getDoc(ref);
@@ -1806,7 +1827,7 @@ const authCb=async u=>{unsub.forEach(f=>f());unsub=[];me=u;if(!u){window.__fastO
  if(s.data().status!='approved'){gate('wait');waitExtra(ref);return}
  isAdm=!!s.data().admin;isOwn=u.email===OWNER;myPerms=(!isOwn&&s.data().perms&&typeof s.data().perms=='object')?s.data().perms:{};try{const ph=u.photoURL||'';if(ph&&/^https:\/\//.test(ph)&&ph.length<=600){setDoc(doc(db,'members',u.uid),{pic:ph},{merge:true}).catch(()=>{});if(s.data().pic!==ph)updateDoc(ref,{pic:ph}).catch(()=>{})}}catch(e){}window.__isAdm=isAdm;dispatchEvent(new Event('hxadm'));gate(null);if(u.__fast)window.__fastOk=true;try{localStorage.setItem('khanFastU',JSON.stringify({uid:u.uid,email:u.email,name:u.displayName||''}))}catch(e){}try{if(isAdm&&!isOwn){if(!localStorage.getItem('khanAdm')){localStorage.setItem('khanAdm','1');setTimeout(()=>toast('🎉 আপনাকে অ্যাডমিন করা হয়েছে','আপনি ইতিহাস লিখতে এবং অনুরোধ যাচাই করতে পারবেন।'),1500)}}else if(!isAdm)localStorage.removeItem('khanAdm')}catch(e){}$('t2').classList.toggle('hide',!isAdm);
  if(fast)getDoc(ref).then(f=>{if(!me||me.uid!==u.uid)return;const d=f.exists()?f.data():null;if(!d||d.status!='approved'||!!d.admin!==isAdm||(!isOwn&&pk(d.perms)!==pk(myPerms)))location.reload()}).catch(()=>{});
- unsub.push(onSnapshot(collection(db,'people'),sn=>{const arr=sn.docs.map(d=>({id:d.id,...d.data()})),sig=arr.map(o=>{const c=o.cov;return JSON.stringify(c&&c.length>200?{...o,cov:c.length+':'+c.slice(0,40)+c.slice(-40)}:o)}).join('|');if(sig===window._psig&&people.length)return;window._psig=sig;people=arr;try{ownLink()}catch(e){}clearTimeout(window._bt);window._bt=setTimeout(build,60)}));
+ unsub.push(onSnapshot(collection(db,'people'),sn=>{const arr=sn.docs.map(d=>({id:d.id,...d.data()})),sig=arr.map(o=>{const c=o.cov;return JSON.stringify(c&&c.length>200?{...o,cov:c.length+':'+c.slice(0,40)+c.slice(-40)}:o)}).join('|');if(sig===window._psig&&people.length)return;window._psig=sig;people=arr;try{ownLink()}catch(e){}if(!window.__mkP){window.__mkP=1;try{hxMark('people data arrived')}catch(e){}}clearTimeout(window._bt);window._bt=setTimeout(()=>{build();if(!window.__mkB){window.__mkB=1;try{hxMark('tree built')}catch(e){}}},60)}));
  try{presenceStart(u)}catch(e){console.error(e)}
  unsub.push(onSnapshot(doc(db,'history','font'),s=>{const d=s.exists()?s.data():{};try{window.hxFont.set({bn:d.bn||'',en:d.en||''},true)}catch(e){}},()=>{}));
  unsub.push(onSnapshot(doc(db,'history','ver'),s=>{const v=s.exists()?String(s.data().v||'').trim():'';window.__appVer=v||'2.1.0';const e=$('appver');if(e)e.textContent='Version '+window.__appVer},()=>{}));
@@ -1817,7 +1838,7 @@ const authCb=async u=>{unsub.forEach(f=>f());unsub=[];me=u;if(!u){window.__fastO
   window.__ptSet=async o=>{const c={};PK.forEach(k=>{if(okT(o[k]))c[k]=o[k]});window.__pt=c;try{localStorage.setItem(KP,JSON.stringify(c))}catch(e){}dispatchEvent(new Event('hxpt'));try{await setDoc(doc(db,'prayerTimes',uidP),Object.assign({},c,{at:serverTimestamp()}));return true}catch(e){return false}};
   unsub.push(onSnapshot(doc(db,'prayerTimes',uidP),s=>{if(!s.exists())return;const d=s.data(),c={};PK.forEach(k=>{if(okT(d[k]))c[k]=d[k]});window.__pt=c;try{localStorage.setItem(KP,JSON.stringify(c))}catch(e){}dispatchEvent(new Event('hxpt'))},()=>{}));
   unsub.push(()=>{window.__pt=null;window.__ptSet=null})}
-{const uid0=u.uid;idle(()=>{if(!me||me.uid!==uid0)return;unsub.push(onSnapshot(collection(db,'avatars'),sn=>{const nv={},mig=[];sn.docs.forEach(d=>{const x=d.data();nv[d.id]=x.data;if(x.full)mig.push(d.id)});if(mig.length)setTimeout(()=>avMig(mig),3000);const ch=new Set(Object.keys({...avs,...nv}).filter(k=>avs[k]!==nv[k]));avs=nv;ch.forEach(k=>{delete avsF[k]});if(ch.size){applyAv(ch);try{chL()}catch(e){}if(isAdm)try{adm()}catch(e){}}},()=>{}))},1200)}
+{const uid0=u.uid;idle(()=>{if(!me||me.uid!==uid0)return;unsub.push(onSnapshot(collection(db,'avatars'),sn=>{if(!window.__mkA){window.__mkA=1;try{hxMark('avatars arrived')}catch(e){}}const nv={},mig=[];sn.docs.forEach(d=>{const x=d.data();nv[d.id]=x.data;if(x.full)mig.push(d.id)});if(mig.length)setTimeout(()=>avMig(mig),3000);const ch=new Set(Object.keys({...avs,...nv}).filter(k=>avs[k]!==nv[k]));avs=nv;ch.forEach(k=>{delete avsF[k]});if(ch.size){applyAv(ch);try{chL()}catch(e){}if(isAdm)try{adm()}catch(e){}}},()=>{}))},1200)}
  
  try{xInit(u)}catch(e){console.error('xInit',e)}
  if(!isOwn&&isAdm)unsub.push(onSnapshot(doc(db,'users',me.uid),s=>{const d=s.exists()?s.data():null;if(!d)return;if(!!d.admin!==isAdm||pk(d.perms)!==pk(myPerms)){let t=0;try{t=+sessionStorage.getItem('khanPR')||0}catch(e){}if(Date.now()-t<8000)return;try{sessionStorage.setItem('khanPR',String(Date.now()))}catch(e){}toast('🔑',lang=='en'?'Your permissions have changed — reloading the app…':'আপনার পারমিশন বদলেছে — অ্যাপ নতুন করে লোড হচ্ছে…');setTimeout(()=>location.reload(),1200)}},()=>{}));
@@ -3304,7 +3325,7 @@ function paint(){
  if(!state)return;
  hs.forEach(function(h){var n=h.nextElementSibling;if(n&&n.classList&&n.classList.contains('hxsc'))return;h.insertAdjacentHTML('afterend',state.html);var c=h.nextElementSibling;if(c)c.setAttribute('data-k',state.key)})
 }
-function sched(){if(!raf)raf=requestAnimationFrame(paint)}
+function sched(){if(raf||window.__stT)return;window.__stT=setTimeout(function(){window.__stT=0;if(!raf)raf=requestAnimationFrame(paint)},400)} /* পেজে প্রতিটা বদলে নয়, সর্বোচ্চ ০.৪ সেকেন্ডে একবার */
 function notify(){
  var s=state;if(!s||!fx('stormn'))return;
  try{if(!('Notification' in window)||Notification.permission!=='granted'||!navigator.serviceWorker)return;if(localStorage.getItem('hxstormpref')==='0')return}catch(e){return}
