@@ -1061,6 +1061,37 @@ dialog.pik .pil input{padding:10px 12px;border-radius:12px;border:1px solid rgba
 dialog.pik .pit{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px;font-size:13px}
 dialog.pdk .pda button.dng{color:#ff8a8a;border-color:rgba(255,120,120,.4)}
 </style>
+<style id="hsfx">
+.hfb{display:flex;gap:8px;align-items:center;margin:2px 0 10px}
+.hfc{display:flex;gap:8px;overflow-x:auto;flex:1;scrollbar-width:none}.hfc::-webkit-scrollbar{display:none}
+.hfc button{flex:none;border-radius:999px;padding:6px 13px;font-size:13px;background:var(--card);color:var(--mut);border:1px solid var(--line);min-height:34px;cursor:pointer;box-shadow:none}
+.hfc button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.hfz{display:flex;gap:6px;flex:none}.hfz button{width:36px;height:34px;border-radius:9px;padding:0;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:13px;box-shadow:none}
+.hfs{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
+.hfs.hfh{display:none}
+.hfs>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;font-weight:700;font-size:15px;color:var(--ink)}
+.hfs>summary::-webkit-details-marker{display:none}
+.hfs .hi{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;background:color-mix(in srgb,var(--g) 18%,transparent);flex:none}
+.hfs .cv{margin-left:auto;color:var(--mut);transition:transform .2s;font-size:18px}
+.hfs:not([open]) .cv{transform:rotate(-90deg)}
+.hfd{padding:0 14px 14px;font-size:var(--hfs,15px);line-height:1.9;color:var(--ink)}
+.hfd p{margin:0 0 8px}
+.hfi{display:flex;gap:10px;margin:6px 0}
+.hfi::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--g2);margin-top:.85em;flex:none}
+.hff{background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:12px;padding:8px 12px;margin:8px 0}
+.hff b{display:block}
+.hfn{display:flex;gap:12px}
+.hfn .ln{display:flex;flex-direction:column;align-items:center}
+.hfn .ln i{width:12px;height:12px;border-radius:50%;background:var(--g2);flex:none;margin-top:.6em}
+.hfn .ln u{flex:1;width:2px;background:var(--line);text-decoration:none}
+.hfn:last-child .ln u{display:none}
+.hfn .tx{padding-bottom:10px}
+.hfn .tx b{display:block;line-height:1.5}
+.hfn .tx small{color:var(--mut);font-size:.82em;line-height:1.4}
+.hfg{margin:4px 0 12px}
+.hfg svg{width:100%;height:auto;display:block;border-radius:12px}
+.hfg small{display:block;color:var(--mut);font-size:12px;margin-top:4px}
+</style>
 </head><script>(function(){var r=document.documentElement;r.classList.add('boot','bootm');var d=0,m=0,go=function(){if(d)return;d=1;r.classList.remove('boot')},showMain=function(){if(m)return;m=1;r.classList.remove('bootm')},raf=window.requestAnimationFrame||function(f){setTimeout(f,16)},afterLoad=function(){raf(function(){raf(function(){setTimeout(showMain,150);(window.requestIdleCallback||function(f){setTimeout(f,300)})(function(){setTimeout(go,500)},{timeout:2500})})})};if(document.readyState==='complete')afterLoad();else addEventListener('load',afterLoad);setTimeout(showMain,2200);setTimeout(go,5000)})();</script>
 <body><script>
 /* স্টার্টআপ মাপার যন্ত্র: ঠিকানার শেষে ?perf লিখে অ্যাপ খুললে নিচে সময়ের তালিকা দেখায়। বন্ধ করতে ?perf=0 */
@@ -2605,10 +2636,43 @@ function newChat(){const ot=dU.filter(x=>x.id!=me.uid);
   const btn=$('gm');btn.disabled=true;try{const r=await addDoc(collection(db,'chats'),{type:'group',name:nm,members,by:me.uid,at:serverTimestamp()});notify('group',{chat:r.id,name:nm});chs[r.id]={id:r.id,type:'group',name:nm,members};dlg.close();openChat(r.id)}catch(e){alert('গ্রুপ তৈরি হয়নি: '+(e.code||e.message));btn.disabled=false}};
  if(!dlg.open)dlg.showModal()}
 let hist=null,hEd=false;
+const HS_IMG={
+a:`<svg viewBox="0 0 380 240" role="img" aria-label="ঘোড়ার বাচ্চা নিয়ে দুই ভাইয়ের মনোমালিন্য"><rect width="380" height="240" fill="#F6E7C8"/><circle cx="310" cy="48" r="22" fill="#F2B84B"/><rect y="170" width="380" height="70" fill="#C9A66B"/><rect y="170" width="380" height="6" fill="#B58E55"/><rect x="22" y="112" width="92" height="58" fill="#A9714B"/><polygon points="10,114 68,64 126,114" fill="#6B4A2B"/><rect x="56" y="136" width="24" height="34" fill="#4A3020"/><rect x="338" y="112" width="9" height="58" fill="#6B4A2B"/><circle cx="342" cy="96" r="30" fill="#5E8C45"/><circle cx="326" cy="108" r="18" fill="#6FA054"/><ellipse cx="190" cy="152" rx="30" ry="16" fill="#8B5A2B"/><polygon points="212,144 224,118 238,124 226,152" fill="#8B5A2B"/><ellipse cx="236" cy="120" rx="12" ry="7" fill="#7A4D24"/><polygon points="228,114 232,106 236,115" fill="#7A4D24"/><path d="M162 146 Q148 150 152 172" fill="none" stroke="#3E2A14" stroke-width="4" stroke-linecap="round"/><g stroke="#5A381A" stroke-width="5" stroke-linecap="round"><line x1="174" y1="164" x2="174" y2="186"/><line x1="186" y1="164" x2="186" y2="186"/><line x1="202" y1="164" x2="202" y2="186"/><line x1="214" y1="164" x2="214" y2="186"/></g><rect x="104" y="150" width="9" height="34" fill="#F3F0E6"/><rect x="117" y="150" width="9" height="34" fill="#F3F0E6"/><rect x="100" y="112" width="30" height="48" rx="6" fill="#3E6FB0"/><circle cx="115" cy="100" r="11" fill="#D9A67A"/><rect x="104" y="86" width="22" height="9" rx="4" fill="#F3F0E6"/><line x1="128" y1="124" x2="162" y2="128" stroke="#D9A67A" stroke-width="6" stroke-linecap="round"/><rect x="270" y="150" width="9" height="34" fill="#F3F0E6"/><rect x="283" y="150" width="9" height="34" fill="#F3F0E6"/><rect x="266" y="112" width="30" height="48" rx="6" fill="#B0583E"/><circle cx="281" cy="100" r="11" fill="#C99468"/><rect x="270" y="86" width="22" height="9" rx="4" fill="#2F4F3A"/><line x1="268" y1="124" x2="246" y2="128" stroke="#C99468" stroke-width="6" stroke-linecap="round"/><path d="M146 76 L152 86 L146 90 L154 100" fill="none" stroke="#C0392B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M236 70 L230 80 L236 84 L228 94" fill="none" stroke="#C0392B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+b:`<svg viewBox="0 0 380 240" role="img" aria-label="রুহিলা নগর থেকে মেহেরপুরের পথে"><rect width="380" height="240" fill="#CFE6F5"/><circle cx="190" cy="62" r="20" fill="#F7C95C"/><ellipse cx="90" cy="168" rx="130" ry="46" fill="#8FB573"/><ellipse cx="300" cy="172" rx="140" ry="44" fill="#7FA862"/><rect y="176" width="380" height="64" fill="#6E9A52"/><path d="M20 214 Q120 170 190 196 T360 168" fill="none" stroke="#C09A60" stroke-width="26" stroke-linecap="round"/><path d="M20 214 Q120 170 190 196 T360 168" fill="none" stroke="#D2B07A" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round"/><rect x="18" y="130" width="38" height="28" fill="#A9714B"/><polygon points="12,132 37,108 62,132" fill="#6B4A2B"/><rect x="32" y="144" width="10" height="14" fill="#4A3020"/><rect x="66" y="138" width="30" height="22" fill="#B27B52"/><polygon points="61,140 81,122 101,140" fill="#6B4A2B"/><rect x="292" y="120" width="66" height="44" fill="#E9DFC9"/><polygon points="286,122 325,100 364,122" fill="#9C4B3A"/><rect x="300" y="130" width="8" height="34" fill="#CFC3A8"/><rect x="316" y="130" width="8" height="34" fill="#CFC3A8"/><rect x="332" y="130" width="8" height="34" fill="#CFC3A8"/><rect x="324" y="82" width="2" height="20" fill="#5A4A3A"/><polygon points="326,82 344,87 326,93" fill="#C0392B"/><rect x="176" y="176" width="9" height="28" fill="#F3F0E6"/><rect x="189" y="176" width="9" height="28" fill="#F3F0E6"/><rect x="172" y="138" width="30" height="42" rx="6" fill="#4A6C8E"/><circle cx="187" cy="127" r="11" fill="#D2A074"/><rect x="175" y="113" width="24" height="9" rx="4" fill="#3A3A3A"/><line x1="172" y1="148" x2="150" y2="124" stroke="#D2A074" stroke-width="6" stroke-linecap="round"/><line x1="148" y1="124" x2="164" y2="170" stroke="#6B4A2B" stroke-width="3.5" stroke-linecap="round"/><circle cx="146" cy="120" r="12" fill="#B9855A"/><path d="M140 118 L152 118 M146 112 L146 126" stroke="#8A5E3A" stroke-width="2"/><text x="20" y="188" font-size="13" fill="#2F4A28">রুহিলা নগর</text><text x="304" y="190" font-size="13" fill="#2F4A28">মেহেরপুর</text></svg>`,
+c:`<svg viewBox="0 0 380 240" role="img" aria-label="গোলেবক্স খানের দুই পরিবার"><rect width="380" height="240" fill="#F4E3D3"/><rect y="178" width="380" height="62" fill="#B9C98F"/><path d="M44 40 C44 30 58 30 60 40 C62 30 76 30 76 40 C76 52 60 60 60 66 C60 60 44 52 44 40Z" fill="#E08AA6"/><path d="M304 40 C304 30 318 30 320 40 C322 30 336 30 336 40 C336 52 320 60 320 66 C320 60 304 52 304 40Z" fill="#E08AA6"/><rect x="22" y="104" width="76" height="60" fill="#D9A27A"/><polygon points="14,106 60,70 106,106" fill="#8A4B33"/><rect x="52" y="128" width="16" height="36" fill="#5A3622"/><rect x="282" y="104" width="76" height="60" fill="#D9A27A"/><polygon points="274,106 320,70 366,106" fill="#8A4B33"/><rect x="312" y="128" width="16" height="36" fill="#5A3622"/><path d="M104 140 Q150 120 168 140" fill="none" stroke="#9A8A7A" stroke-width="2" stroke-dasharray="5 5"/><path d="M276 140 Q230 120 212 140" fill="none" stroke="#9A8A7A" stroke-width="2" stroke-dasharray="5 5"/><rect x="177" y="148" width="9" height="32" fill="#F3F0E6"/><rect x="194" y="148" width="9" height="32" fill="#F3F0E6"/><rect x="172" y="104" width="36" height="50" rx="7" fill="#3E6FB0"/><circle cx="190" cy="92" r="12" fill="#D2A074"/><rect x="177" y="76" width="26" height="10" rx="5" fill="#F3F0E6"/><circle cx="48" cy="156" r="7" fill="#D2A074"/><rect x="42" y="162" width="12" height="18" rx="3" fill="#E5B13A"/><circle cx="76" cy="158" r="6" fill="#D2A074"/><rect x="71" y="163" width="10" height="17" rx="3" fill="#7BB27E"/><circle cx="296" cy="158" r="6" fill="#D2A074"/><rect x="291" y="163" width="10" height="17" rx="3" fill="#C0674B"/><circle cx="320" cy="156" r="7" fill="#D2A074"/><rect x="314" y="162" width="12" height="18" rx="3" fill="#4A8FB8"/><circle cx="344" cy="158" r="6" fill="#D2A074"/><rect x="339" y="163" width="10" height="17" rx="3" fill="#8A6BB8"/><text x="22" y="204" font-size="13" fill="#3A4A22">আমঝুপি গ্রাম</text><text x="272" y="204" font-size="13" fill="#3A4A22">হাটফাজিলপুর</text></svg>`};
+function hsParse(t){const S=[];let c=null;const push=()=>{if(c)S.push(c);c=null};
+ String(t).split(/\r?\n/).forEach(raw=>{const l=raw.replace(/\s+$/,'');if(!l.trim())return;
+  const m=l.match(/^\s*[•●▪]\s*(.*)$/),d=l.match(/^\s*[-–—]\s+(.*)$/);
+  if(m){push();const s=m[1],i=s.indexOf(':'),r=i>=0?s.slice(i+1).trim():'';c={h:(i>=0?s.slice(0,i):s).trim(),i:[],p:r?[r]:[]}}
+  else if(d){if(!c)c={h:'',i:[],p:[]};c.i.push(d[1].trim())}
+  else{const s=l.trim(),i=s.indexOf(':');
+   if(!c){const hd=i>0&&i<40;c={h:hd?s.slice(0,i).trim():'',i:[],p:[]};const r=hd?s.slice(i+1).trim():s;if(r)c.p.push(r)}
+   else c.p.push(s)}});
+ push();return S}
+function hsFmt(t){const S=hsParse(t);if(!S.length||!S.some(s=>s.h))return `<div class="card"><div style="white-space:pre-wrap;line-height:1.9" data-ne="${esc(t)}">${esc(t)}</div></div>`;
+ let fs=15;try{fs=Math.max(13,Math.min(22,+localStorage.getItem('hfs')||15))}catch(e){}
+ const ic=h=>/ঠিকানা|গ্রাম/.test(h)?'📍':/তালিকা|বংশধারা/.test(h)?'🌳':/বিবাহ|বিয়ে/.test(h)?'💍':/পূর্বপুরুষ|পরিচয়/.test(h)?'👥':'📜';
+ const tx=(s,x)=>`<span data-ne="${esc(x)}">${esc(x)}</span>`;
+ const fig=(k,cap)=>`<div class="hfg">${HS_IMG[k]}<small>${cap} · ${TL('কল্পিত চিত্র','Illustration')}</small></div>`;
+ const body=(s)=>{const all=[s.h,...s.p,...s.i].join(' ');let o='';
+  if(/ঘোড়ার/.test(all))o+=fig('a',TL('ঘোড়ার বাচ্চা নিয়ে দুই ভাইয়ের বিবাদ','The two brothers and the foal'));
+  if(/পূর্বপুরুষ|বংশপরিচয়/.test(s.h)&&/মেহেরপুর/.test(all)&&/চাকরি|চলে/.test(all))o+=fig('b',TL('মেহেরপুরের পথে হায়দার খান','Haydar Khan on the road to Meherpur'));
+  if(/বিবাহ|বিয়ে/.test(s.h)&&/পক্ষ|বিয়ে/.test(all))o+=fig('c',TL('গোলেবক্স খানের দুই পরিবার','Golebox Khan’s two families'));
+  s.p.forEach(x=>{o+=`<p>${tx(s,x)}</p>`});
+  if(/তালিকা|বংশধারা/.test(s.h)&&s.i.length){o+='<div class="hft">'+s.i.map(x=>{const k=x.indexOf(':');const nm=k>=0?x.slice(k+1).trim():x,sb=k>=0?x.slice(0,k).trim():'';return `<div class="hfn"><div class="ln"><i></i><u></u></div><div class="tx"><b>${tx(s,nm)}</b>${sb?`<small>${tx(s,sb)}</small>`:''}</div></div>`}).join('')+'</div>'}
+  else s.i.forEach(x=>{const k=x.indexOf(':');if(/^(প্রথম|দ্বিতীয়|তৃতীয়|চতুর্থ)\s*পক্ষ/.test(x)&&k>0)o+=`<div class="hff"><b>${tx(s,x.slice(0,k).trim())}</b>${tx(s,x.slice(k+1).trim())}</div>`;else o+=`<div class="hfi"><span>${tx(s,x)}</span></div>`});
+  return o};
+ const chips=S.length>2?`<div class="hfc"><button class="on" data-hc="all">${TL('সব','All')}</button>${S.map((s,i)=>s.h?`<button data-hc="${i}">${tx(s,s.h)}</button>`:'').join('')}</div>`:'<div class="hfc"></div>';
+ return `<div class="hfw" style="--hfs:${fs}px"><div class="hfb">${chips}<div class="hfz"><button data-hz="-1" aria-label="লেখা ছোট করুন">অ-</button><button data-hz="1" aria-label="লেখা বড় করুন">অ+</button></div></div>`+S.map((s,i)=>`<details class="hfs" data-k="${i}" open><summary><span class="hi">${ic(s.h)}</span>${s.h?tx(s,s.h):TL('বিবরণ','Details')}<span class="cv">⌄</span></summary><div class="hfd">${body(s)}</div></details>`).join('')+'</div>'}
+function hsFmtBind(){const w=document.querySelector('#hs .hfw');if(!w)return;
+ w.onclick=e=>{const c=e.target.closest('[data-hc]');
+  if(c){const k=c.dataset.hc;w.querySelectorAll('[data-hc]').forEach(x=>x.classList.toggle('on',x===c));w.querySelectorAll('.hfs').forEach(s=>{const sh=k==='all'||s.dataset.k===k;s.classList.toggle('hfh',!sh);if(sh&&k!=='all')s.open=true});return}
+  const z=e.target.closest('[data-hz]');
+  if(z){let n=15;try{n=+localStorage.getItem('hfs')||15}catch(x){}n=Math.max(13,Math.min(22,n+ +z.dataset.hz));try{localStorage.setItem('hfs',n)}catch(x){}w.style.setProperty('--hfs',n+'px')}}}
 function hsR0(){if(!me)return;const t=(hist&&hist.b)||'';let h='<h3>📜 খান বংশের ইতিহাস</h3>';
  if(hEd)h+=`<div class="card"><textarea id="hb" rows="14" placeholder="এখানে খান বংশের ইতিহাস লিখুন…">${esc(t)}</textarea><div style="display:flex;gap:8px;margin-top:8px"><button id="hs2">সংরক্ষণ</button><button class="alt" id="hc">বাতিল</button></div></div>`;
- else h+=`<div class="card">${t?`<div style="white-space:pre-wrap;line-height:1.9" data-ne="${esc(t)}">${esc(t)}</div>`:'<p class="note">এখনও কোনো ইতিহাস লেখা হয়নি।'+(isAdm?' নিচের বাটনে চেপে লিখুন।':'')+'</p>'}${isAdm?'<button class="alt sm" id="he" style="margin-top:10px">✏️ <span>সম্পাদনা</span></button>':''}</div>`;
- $('hs').innerHTML=h;
+ else h+=t?`${hsFmt(t)}${isAdm?'<button class="alt sm" id="he" style="margin-top:6px">✏️ <span>সম্পাদনা</span></button>':''}`:`<div class="card"><p class="note">এখনও কোনো ইতিহাস লেখা হয়নি।${isAdm?' নিচের বাটনে চেপে লিখুন।':''}</p>${isAdm?'<button class="alt sm" id="he" style="margin-top:10px">✏️ <span>সম্পাদনা</span></button>':''}</div>`;
+ $('hs').innerHTML=h;hsFmtBind();
  if($('he'))$('he').onclick=()=>{hEd=true;hsR()};
  if($('hc'))$('hc').onclick=()=>{hEd=false;hsR()};
  if($('hs2'))$('hs2').onclick=async()=>{const b=$('hb').value.trim();hEd=false;await setDoc(doc(db,'history','main'),{b,at:serverTimestamp()});notify('hist')}}
