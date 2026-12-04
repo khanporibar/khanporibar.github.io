@@ -1899,10 +1899,11 @@ function adrFormHtml(p){let a=p.pa||{};ADR={t:false,p:p};
 function adrParts(){const g=id=>($(id)?$(id).value.trim():'');let u=g('pau');if(u===ADOT)u=g('pauo');return{d:g('pad'),i:g('pai'),u:u,t:g('pat'),o:g('pap'),v:g('pav')}}
 function adrCompose(){if(!ADR.t||!$('ea'))return;const a=adrParts();$('ea').value=[a.v,a.o,a.t&&a.t!==a.u?a.t:'',a.u,a.i,a.d].filter(Boolean).join(', ')}
 function adrData(){const o={};if(!$('pad'))return o;if(ADR.t)o.pa=adrParts();const c=$('eca').value.trim();if(c!==(ADR.p.ca||''))o.ca=c;return o}
-async function adrSave(ref,D){const EX=['pa','ca','sb','sby','mdh'],has=EX.some(k=>k in D),perm=e=>/permission/i.test(String((e&&(e.code||e.message))||e));let late=false;
- const run=_updateDoc(ref,D).catch(async e=>{if(has&&perm(e)){const E={...D};EX.forEach(k=>delete E[k]);await _updateDoc(ref,E);const er=new Error('rules');er.userMsg='⚠ বাকি তথ্য সংরক্ষিত হয়েছে, কিন্তু স্ত্রীর জন্মতারিখ, বিয়ের তারিখ দেখানোর অপশন ও ঠিকানা সংরক্ষিত হয়নি।\n\nকারণ: Firebase-এ Firestore rules-এর পুরনো সংস্করণ চালু আছে। firestore.rules ফাইলটি Firebase Console → Firestore → Rules-এ বসিয়ে Publish করুন।';throw er}throw e});
- run.catch(e=>{if(late)try{toast('⚠ সার্ভারে সংরক্ষণ হয়নি',String((e&&(e.userMsg||e.code||e.message))||e).slice(0,140))}catch(_){}});
- await Promise.race([run,new Promise(r=>setTimeout(()=>{late=true;r()},navigator.onLine?12000:300))])}
+async function adrSave(ref,D){const perm=e=>/permission/i.test(String((e&&(e.code||e.message))||e));let late=false;
+ const run=_updateDoc(ref,D).catch(async e=>{if(!perm(e))throw e;const bad=[];for(const k of Object.keys(D)){try{await _updateDoc(ref,{[k]:D[k]})}catch(x){if(perm(x))bad.push(k);else throw x}}
+  if(bad.length){const er=new Error('rules');er.userMsg='⚠ সার্ভার এই তথ্যগুলোর অনুমতি দেয়নি, তাই সংরক্ষণ হয়নি: '+bad.join(', ')+'\n\nবাকি সব সংরক্ষিত হয়েছে। এই লাইনটা ডেভেলপারকে পাঠান।';throw er}});
+ run.catch(e=>{if(late)try{toast('⚠ সার্ভারে সংরক্ষণ হয়নি',String((e&&(e.userMsg||e.code||e.message))||e).slice(0,160))}catch(_){}});
+ await Promise.race([run,new Promise(r=>setTimeout(()=>{late=true;r()},navigator.onLine?25000:300))])}
 function adrInit(p){const dS=$('pad'),iS=$('pai'),uS=$('pau'),oW=$('pauow'),oI=$('pauo'),tI=$('pat');if(!dS)return;let mir=tI.value;
  const touch=()=>{ADR.t=true;adrCompose()},setT=v=>{tI.value=v;mir=v};
  dS.onchange=()=>{iS.innerHTML=adrOpts(dS.value&&BDG[dS.value]?Object.keys(BDG[dS.value]):[]);iS.onchange()};
