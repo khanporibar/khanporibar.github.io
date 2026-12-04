@@ -1899,7 +1899,10 @@ function adrFormHtml(p){let a=p.pa||{};ADR={t:false,p:p};
 function adrParts(){const g=id=>($(id)?$(id).value.trim():'');let u=g('pau');if(u===ADOT)u=g('pauo');return{d:g('pad'),i:g('pai'),u:u,t:g('pat'),o:g('pap'),v:g('pav')}}
 function adrCompose(){if(!ADR.t||!$('ea'))return;const a=adrParts();$('ea').value=[a.v,a.o,a.t&&a.t!==a.u?a.t:'',a.u,a.i,a.d].filter(Boolean).join(', ')}
 function adrData(){const o={};if(!$('pad'))return o;if(ADR.t)o.pa=adrParts();const c=$('eca').value.trim();if(c!==(ADR.p.ca||''))o.ca=c;return o}
-async function adrSave(ref,D){try{await updateDoc(ref,D)}catch(e){if((D.pa||D.ca!==undefined)&&String(e.code||'').includes('permission')){const E={...D};delete E.pa;delete E.ca;await updateDoc(ref,E);alert('ঠিকানা সংরক্ষিত হয়েছে। কিন্তু ঘরগুলো মনে রাখতে ও বর্তমান ঠিকানা জমা রাখতে Firestore rules-এ pa ও ca ফিল্ড যোগ করুন।')}else throw e}}
+async function adrSave(ref,D){const EX=['pa','ca','sb','sby'],has=EX.some(k=>k in D);let late=false;
+ const run=_updateDoc(ref,D).catch(async e=>{if(has&&String(e.code||'').includes('permission')){const E={...D};EX.forEach(k=>delete E[k]);await _updateDoc(ref,E);const m='বাকি সব তথ্য সংরক্ষিত হয়েছে। কিন্তু ঠিকানার ঘর ও স্ত্রীর জন্মতারিখ রাখতে Firestore rules-এ pa, ca, sb ও sby ফিল্ড যোগ করুন।';if(late)try{toast('⚠',m)}catch(_){}else alert(m)}else throw e});
+ run.catch(e=>{if(late)try{toast('⚠ সার্ভারে সংরক্ষণ হয়নি',String((e&&(e.code||e.message))||e).slice(0,100))}catch(_){}});
+ await Promise.race([run,new Promise(r=>setTimeout(()=>{late=true;r()},navigator.onLine?1500:300))])}
 function adrInit(p){const dS=$('pad'),iS=$('pai'),uS=$('pau'),oW=$('pauow'),oI=$('pauo'),tI=$('pat');if(!dS)return;let mir=tI.value;
  const touch=()=>{ADR.t=true;adrCompose()},setT=v=>{tI.value=v;mir=v};
  dS.onchange=()=>{iS.innerHTML=adrOpts(dS.value&&BDG[dS.value]?Object.keys(BDG[dS.value]):[]);iS.onchange()};
@@ -2228,7 +2231,7 @@ function pdPick(inp){
   let yo='<option value="0"'+(S.y?'':' selected')+'>'+(en?'No year':'সাল নেই')+'</option>';for(let y=now.getFullYear();y>=1900;y--)yo+='<option value="'+y+'"'+(S.y==y?' selected':'')+'>'+N(y)+'</option>';
   let mo='';for(let i=1;i<=12;i++)mo+='<option value="'+i+'"'+(S.m==i?' selected':'')+'>'+MN[i-1]+'</option>';
   let g=WD.map(w=>'<i class="w">'+w+'</i>').join('');for(let i=0;i<first;i++)g+='<i></i>';for(let d=1;d<=dm;d++)g+='<button type="button" data-d="'+d+'" class="'+(S.d==d?'on':'')+'">'+N(d)+'</button>';
-  dl.innerHTML='<div class="pdh">'+(en?'Date of birth':'জন্মতারিখ')+'</div><div class="pdr"><select id="pdm">'+mo+'</select><select id="pdy">'+yo+'</select></div><div class="pdg">'+g+'</div><div class="pdv">'+(S.d?N(S.d)+' '+MN[S.m-1]+(S.y?' '+N(S.y):''):(en?'Pick a day':'একটি দিন বাছুন'))+'</div><div class="pda"><button type="button" data-a="clr">'+(en?'Clear':'মুছুন')+'</button><button type="button" data-a="x">'+(en?'Cancel':'বাতিল')+'</button><button type="button" data-a="ok" class="pri">'+(en?'OK':'ঠিক আছে')+'</button></div>';
+  dl.innerHTML='<div class="pdh">'+(inp.dataset&&inp.dataset.k=='d'?(en?'Marriage date':'বিয়ের তারিখ'):(en?'Date of birth':'জন্মতারিখ'))+'</div><div class="pdr"><select id="pdm">'+mo+'</select><select id="pdy">'+yo+'</select></div><div class="pdg">'+g+'</div><div class="pdv">'+(S.d?N(S.d)+' '+MN[S.m-1]+(S.y?' '+N(S.y):''):(en?'Pick a day':'একটি দিন বাছুন'))+'</div><div class="pda"><button type="button" data-a="clr">'+(en?'Clear':'মুছুন')+'</button><button type="button" data-a="x">'+(en?'Cancel':'বাতিল')+'</button><button type="button" data-a="ok" class="pri">'+(en?'OK':'ঠিক আছে')+'</button></div>';
   dl.querySelector('#pdm').onchange=e=>{S.m=+e.target.value;draw()};dl.querySelector('#pdy').onchange=e=>{S.y=+e.target.value;draw()}};
  dl.onclick=e=>{if(e.target===dl){dl.close();return}const b=e.target.closest('button');if(!b)return;
   if(b.dataset.d){S.d=+b.dataset.d;draw();return}
@@ -2237,7 +2240,7 @@ function pdPick(inp){
   else if(b.dataset.a=='ok'){if(!S.d){return}inp.value=pdFmt(S.d,S.m,S.y);inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));dl.close()}};
  dl.addEventListener('close',()=>{dl.remove();if(PDK===dl)PDK=null});
  draw();dl.showModal()}
-document.addEventListener('focusin',e=>{const t=e.target;if(t&&(t.id=='eb'||t.id=='kb')){t.setAttribute('readonly','');t.setAttribute('inputmode','none');t.blur();pdPick(t)}},true);
+document.addEventListener('focusin',e=>{const t=e.target;if(t&&(t.id=='eb'||t.id=='kb'||(t.dataset&&(t.dataset.k=='b'||t.dataset.k=='d')&&t.closest&&t.closest('#spw')))){t.setAttribute('readonly','');t.setAttribute('inputmode','none');t.blur();pdPick(t)}},true);
 document.addEventListener('click',e=>{const t=e.target;if(t&&(t.id=='eb'||t.id=='kb')&&!PDK){t.setAttribute('readonly','');pdPick(t)}},true);
 
 function phN(v){let r=bd2en(v).replace(/[^\d+]/g,''),plus=r.startsWith('+'),d=r.replace(/\D/g,'');if(!d)return null;if(d.startsWith('00')){d=d.slice(2);plus=true}else if(!plus&&d.startsWith('01')&&d.length===11){d='88'+d;plus=true}if(d.length<8)return null;return{d,plus}}
@@ -4488,7 +4491,7 @@ html[data-gfx="u"] header#hdr .ttl{text-shadow:0 2px 14px rgba(0,0,0,.7),0 0 26p
  html[data-gfx="u"] .tabs button:hover{transform:translateY(-1px);filter:brightness(1.12)}
  html[data-gfx="u"] button:not(.on):hover{filter:brightness(1.1)}
 }
-.lnk{cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}.px .row .bdl{display:block;font-size:12px;opacity:.8;margin-top:2px;text-align:right}.spy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 4px;font-size:14px}.sibd{margin-top:10px;border-top:1px solid rgba(255,255,255,.1)}.sibd summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:12px 2px;cursor:pointer;color:#eef2ff;font-weight:500}.sibd summary::-webkit-details-marker{display:none}.sibd .sibc{font-style:normal;font-size:22px;line-height:1;opacity:.7;transition:transform .2s}.sibd[open] .sibc{transform:rotate(90deg)}.sibd .sibl{padding-bottom:4px}
+.lnk{cursor:pointer}.px .row .bdl{display:block;font-size:12px;opacity:.8;margin-top:2px;text-align:right}.spy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 4px;font-size:14px}.sibd{margin-top:10px;border-top:1px solid rgba(255,255,255,.1)}.sibd summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:12px 2px;cursor:pointer;color:#eef2ff;font-weight:500}.sibd summary::-webkit-details-marker{display:none}.sibd .sibc{font-style:normal;font-size:22px;line-height:1;opacity:.7;transition:transform .2s}.sibd[open] .sibc{transform:rotate(90deg)}.sibd .sibl{padding-bottom:4px}
 </style>
 <script id="hx-adapt-js">
 (function(){var R=document.documentElement,L=function(k){try{return localStorage.getItem(k)}catch(e){return null}},S=function(k,v){try{localStorage.setItem(k,v)}catch(e){}},D=function(k){try{localStorage.removeItem(k)}catch(e){}};
