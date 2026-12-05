@@ -2897,10 +2897,11 @@ function askCtx(){const P=askPpl();if(askCtx._c&&Date.now()-askCtx._t<60000&&ask
  if(D.funds.length){const c={};D.funds.forEach(x=>{const k=x.c||'সাধারণ';(c[k]=c[k]||{i:0,o:0});x.k=='out'?(c[k].o+=+x.a||0):(c[k].i+=+x.a||0)});S.push('## চাঁদা ও হিসাব (ফান্ড অনুযায়ী মোট)\n'+Object.keys(c).map(k=>'- '+k+': জমা ৳'+c[k].i+', খরচ ৳'+c[k].o).join('\n'))}
  if(D.hist)S.push('## বংশের ইতিহাস\n'+D.hist.slice(0,3000));
  askCtx._c=S.join('\n\n').slice(0,90000);askCtx._t=Date.now();askCtx._n=P.length;return askCtx._c}
+function askHash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return s.length.toString(36)+'-'+(h>>>0).toString(36)}
 async function askAI(q,hint){const ep=window.KHAN_AI_ENDPOINT||'',u=askSafe(()=>me);if(!ep||!u)return null;
- const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),25000);
- try{const tok=await u.getIdToken(),mp=askMeP();
-  const r=await fetch(ep,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+tok},body:JSON.stringify({q,hint,hist:askHist.slice(-6),ctx:askCtx(),asker:mp?mp.n:''})});
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
+ try{const tok=await u.getIdToken(),mp=askMeP(),cx=askCtx(),hh=askHash(cx);
+  const snd=full=>fetch(ep,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+tok},body:JSON.stringify({q,hint,hist:askHist.slice(-6),cx:hh,ctx:full?cx:'',asker:mp?mp.n:''})});let r=await snd(askAI._h!==hh);if(r.status==409)r=await snd(true);if(r.ok)askAI._h=hh;
   if(r.status==429)return{limit:1};if(!r.ok)return null;const j=await r.json();return j&&j.a?{a:String(j.a)}:null}
  catch(e){return null}finally{clearTimeout(tm)}}
 function askFmtAi(t){t=String(t||'');
@@ -2912,15 +2913,18 @@ function askOpen(){let d=document.getElementById('askDlg');
  if(d&&d.dataset.lg!==lang){d.remove();d=null}
  if(!d){d=document.createElement('dialog');d.id='askDlg';d.dataset.lg=lang;d.innerHTML=`<div class="akh"><b>🌳 ${TL('খান বংশ সহকারী','Khan Family Assistant')}</b><button type="button" class="alt sm" id="akx" aria-label="বন্ধ">✕</button></div><div class="akl" id="akl"></div><div class="akc" id="akc"></div><div class="akf"><input class="i" id="akq" placeholder="${TX('বংশ নিয়ে যেকোনো প্রশ্ন লিখুন…','Ask anything about the family…')}" autocomplete="off"><button id="akg" type="button">${TL('জিজ্ঞাসা','Ask')}</button></div>`;document.body.appendChild(d);
   const log=d.querySelector('#akl'),inp=d.querySelector('#akq');
-  const add=(c,h)=>{const m=document.createElement('div');m.className='akm '+c;m.innerHTML=h;log.appendChild(m);log.scrollTop=log.scrollHeight};
+  const add=(c,h)=>{const m=document.createElement('div');m.className='akm '+c;m.innerHTML=h;log.appendChild(m);log.scrollTop=log.scrollHeight;return m};
   let busy=0;const plain=h=>{const t=document.createElement('div');t.innerHTML=h;return (t.textContent||'').trim()};
   const go=async()=>{const q=inp.value.trim();if(!q||busy)return;inp.value='';add('u',esc(q));
    let a=null;try{a=askAnswer(q)}catch(e){console.error(e)}
    const pa=a?plain(a):'',clar=/^(একাধিক নাম মিলেছে|More than one name matched|আপনার প্রোফাইল এখনও|Your profile is not linked)/.test(pa),miss=!a||/^(এই প্রশ্নের উত্তর অ্যাপের তথ্যে খুঁজে পাইনি|I could not find an answer)/.test(pa),sens=/ফোন|মোবাইল|নম্বর|নাম্বার|ইমেইল|মেইল|phone|mobile|number|e-?mail|contact/i.test(q),off=(window.__fxOff||[]).includes('ai');
-   if(!off&&!sens&&!clar&&window.KHAN_AI_ENDPOINT&&navigator.onLine!==false){busy=1;const ty=document.createElement('div');ty.className='akm b';ty.textContent=TX('খুঁজছি…','Searching…');log.appendChild(ty);log.scrollTop=log.scrollHeight;
+   if(!off&&!sens&&!clar&&window.KHAN_AI_ENDPOINT&&navigator.onLine!==false){busy=1;let lb=null,ty;
+    if(a&&!miss){lb=add('b',a);ty=document.createElement('small');ty.textContent=TX(' ⏳ স্মার্ট উত্তর যাচাই হচ্ছে…',' ⏳ Checking smart answer…');lb.appendChild(ty)}
+    else{ty=document.createElement('div');ty.className='akm b';ty.textContent=TX('খুঁজছি…','Searching…');log.appendChild(ty);log.scrollTop=log.scrollHeight}
     const r=await askAI(q,miss?'':askCut(pa,900));ty.remove();busy=0;
-    if(r&&r.a){askHist.push({r:'u',t:q},{r:'b',t:r.a});add('b',askFmtAi(r.a));return}
-    if(r&&r.limit&&a){add('b',a+'<br><small>'+TX('আজকের স্মার্ট উত্তরের সীমা শেষ, সাধারণ উত্তর দেখানো হলো।','Smart-answer limit reached, showing the basic answer.')+'</small>');return}}
+    if(r&&r.a){askHist.push({r:'u',t:q},{r:'b',t:r.a});if(lb)lb.innerHTML=askFmtAi(r.a);else add('b',askFmtAi(r.a));log.scrollTop=log.scrollHeight;return}
+    if(r&&r.limit&&a){const nt='<br><small>'+TX('আজকের স্মার্ট উত্তরের সীমা শেষ, সাধারণ উত্তর দেখানো হলো।','Smart-answer limit reached, showing the basic answer.')+'</small>';if(lb)lb.insertAdjacentHTML('beforeend',nt);else add('b',a+nt);return}
+    if(lb){askHist.push({r:'u',t:q},{r:'b',t:pa});return}}
    if(!a)a=TX('দুঃখিত, উত্তর বের করা গেল না।','Sorry, I could not work out an answer.');
    askHist.push({r:'u',t:q},{r:'b',t:plain(a)});add('b',a)};
   d.querySelector('#akg').onclick=go;inp.onkeydown=e=>{if(e.key=='Enter')go()};d.querySelector('#akx').onclick=()=>d.close();
@@ -2929,7 +2933,7 @@ function askOpen(){let d=document.getElementById('askDlg');
   log.onclick=e=>{const a=e.target.closest('[data-aid]');if(a){e.preventDefault();const p=map[a.dataset.aid];if(p){d.close();show(p)}}};
   add('b',TL('আমি খান বংশের সহকারী। বংশ নিয়ে যা জানতে চান নিজের মতো করে লিখুন, যেমন: "ফরমান খানের নাতিরা কে কে?", "আমার চাচাতো ভাই কারা?", "এ মাসে কার জন্মদিন?"','I am the Khan family assistant. Ask anything about the family in your own words, e.g. “Who are Forman Khan’s grandchildren?”, “Who are my cousins?”, “Whose birthday is this month?”'))}
  try{xBloodSub()}catch(e){}try{xDuaSub()}catch(e){}
- if(!d.open)d.showModal();setTimeout(()=>{try{d.querySelector('#akq').focus()}catch(e){}},50)}
+ if(!d.open)d.showModal();if(!(window.matchMedia&&matchMedia('(pointer:coarse)').matches))setTimeout(()=>{try{d.querySelector('#akq').focus()}catch(e){}},50)}
 try{const ab=document.getElementById('askCard');if(ab){ab.onclick=askOpen;ab.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();askOpen()}}}}catch(e){}
 function hsFmtBind(){const w=document.querySelector('#hs .hfw');if(!w)return;
  w.onclick=e=>{const c=e.target.closest('[data-hc]');
