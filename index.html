@@ -2818,11 +2818,11 @@ const HS_GEN=[['x',/যুদ্ধ|দাঙ্গা|দেশভাগ|সং
 function hsParse(t){const S=[];let c=null;const push=()=>{if(c)S.push(c);c=null};
  String(t).split(/\r?\n/).forEach(raw=>{const l=raw.replace(/\s+$/,'');if(!l.trim())return;
   const m=l.match(/^\s*[•●▪]\s*(.*)$/),d=l.match(/^\s*[-–—]\s+(.*)$/);
-  if(m){push();const s=m[1],i=s.indexOf(':'),r=i>=0?s.slice(i+1).trim():'';c={h:(i>=0?s.slice(0,i):s).trim(),i:[],p:r?[r]:[]}}
-  else if(d){if(!c)c={h:'',i:[],p:[]};c.i.push(d[1].trim())}
+  if(m){push();const s=m[1],i=s.indexOf(':'),r=i>=0?s.slice(i+1).trim():'';c={h:(i>=0?s.slice(0,i):s).trim(),i:[],p:r?[r]:[],t:[]}}
+  else if(d){if(!c)c={h:'',i:[],p:[],t:[]};c.i.push(d[1].trim())}
   else{const s=l.trim(),i=s.indexOf(':');
-   if(!c){const hd=i>0&&i<40;c={h:hd?s.slice(0,i).trim():'',i:[],p:[]};const r=hd?s.slice(i+1).trim():s;if(r)c.p.push(r)}
-   else c.p.push(s)}});
+   if(!c){const hd=i>0&&i<40;c={h:hd?s.slice(0,i).trim():'',i:[],p:[],t:[]};const r=hd?s.slice(i+1).trim():s;if(r)c.p.push(r)}
+   else if(c.i.length)c.t.push(s);else c.p.push(s)}});
  push();return S}
 function hsFmt(t){const S=hsParse(t);if(!S.length||!S.some(s=>s.h))return `<div class="card"><div style="white-space:pre-wrap;line-height:1.9" data-ne="${esc(t)}">${esc(t)}</div></div>`;
  let fs=15;try{fs=Math.max(13,Math.min(22,+localStorage.getItem('hfs')||15))}catch(e){}
@@ -2830,13 +2830,14 @@ function hsFmt(t){const S=hsParse(t);if(!S.length||!S.some(s=>s.h))return `<div 
  const tx=(s,x)=>`<span data-ne="${esc(x)}">${esc(x)}</span>`;
  const fig=(k,cap)=>`<div class="hfg">${HS_IMG[k]}<small>${cap} · ${TL('কল্পিত চিত্র','Illustration')}</small></div>`;
  const U=new Set(),gen=x=>{if(String(x).length<12)return '';for(const g of HS_GEN){if(!U.has(g[0])&&g[1].test(x)){U.add(g[0]);return fig(g[0],TL(g[2],g[3]))}}return ''};
- const body=(s)=>{const all=[s.h,...s.p,...s.i].join(' ');let o='';
+ const body=(s)=>{const all=[s.h,...s.p,...s.i,...(s.t||[])].join(' ');let o='';
   if(/ঘো(?:\u09DC|\u09A1\u09BC)|মনোমালিন্য|গন্ডগোল|গণ্ডগোল/.test(all))o+=fig('a',TL('ঘোড়ার বাচ্চা নিয়ে দুই ভাইয়ের বিবাদ','The two brothers and the foal'));
   if(/পূর্বপুরুষ|বংশপরিচয়/.test(s.h)&&/মেহেরপুর/.test(all)&&/চাকরি|চলে/.test(all)){o+=fig('b',TL('মেহেরপুরের পথে হায়দার খান','Haydar Khan on the road to Meherpur'));U.add('j')}
   if(/বিবাহ|বিয়ে/.test(s.h)&&/পক্ষ|বিয়ে/.test(all)){o+=fig('c',TL('গোলেবক্স খানের দুই পরিবার','Golebox Khan’s two families'));U.add('w')}
   s.p.forEach(x=>{o+=`<p>${tx(s,x)}</p>`+gen(x)});
   if(/তালিকা|বংশধারা/.test(s.h)&&s.i.length){o+='<div class="hft">'+s.i.map(x=>{const k=x.indexOf(':');const nm=k>=0?x.slice(k+1).trim():x,sb=k>=0?x.slice(0,k).trim():'';return `<div class="hfn"><div class="ln"><i></i><u></u></div><div class="tx"><b>${tx(s,nm)}</b>${sb?`<small>${tx(s,sb)}</small>`:''}</div></div>`}).join('')+'</div>'}
   else s.i.forEach(x=>{const k=x.indexOf(':');if(/^(প্রথম|দ্বিতীয়|তৃতীয়|চতুর্থ)\s*পক্ষ/.test(x)&&k>0)o+=`<div class="hff"><b>${tx(s,x.slice(0,k).trim())}</b>${tx(s,x.slice(k+1).trim())}</div>`;else o+=`<div class="hfi"><span>${tx(s,x)}</span></div>`+gen(x)});
+  (s.t||[]).forEach(x=>{o+=`<p>${tx(s,x)}</p>`+gen(x)});
   return o};
  return `<div class="hfw" style="--hfs:${fs}px">`+S.map((s,i)=>`<details class="hfs" data-k="${i}" open><summary><span class="hi">${ic(s.h)}</span>${s.h?tx(s,s.h):TL('বিবরণ','Details')}<span class="cv">⌄</span></summary><div class="hfd">${body(s)}</div></details>`).join('')+'</div>'}
 const askPpl=()=>{const a=Object.values(map||{});return a.length?a:people};
