@@ -1703,7 +1703,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dlg.open)
 body.addEventListener('input',e=>{const x=e.target;if(x&&x.dataset&&x.dataset.pk)ptDraft[x.dataset.pk]=x.value});
 window.addEventListener('fxcfg',()=>{if(dlg.open&&!ptEdit)render()});window.addEventListener('hxpt',()=>{if(dlg.open&&!ptEdit)render()});setInterval(()=>{if(!document.hidden)updCd()},20000);
 })();</script>
-<script>window.KHAN_VAPID_PUBLIC_KEY="BJ4lIK1Pwu6L4tMC2o-74-H3e38oMUl-biwCVDw10n58wOGOcfXPIHfAkBKblizc05x-VbeW65b66otLQzEYOhI";window.KHAN_PUSH_ENDPOINT="https://khan-push.shironamhinantor.workers.dev";</script>
+<script>window.KHAN_VAPID_PUBLIC_KEY="BJ4lIK1Pwu6L4tMC2o-74-H3e38oMUl-biwCVDw10n58wOGOcfXPIHfAkBKblizc05x-VbeW65b66otLQzEYOhI";window.KHAN_PUSH_ENDPOINT="https://khan-push.shironamhinantor.workers.dev";window.KHAN_AI_ENDPOINT="https://khan-push.shironamhinantor.workers.dev/ai";</script>
 <script type="module">
 const P=(n,g,b,d,s,k)=>({n,g,b:b||'',d:d||'',s:s||'',k:k||[],notes:[]});
 const M=(n,b,d,s,k)=>P(n,'m',b,d,s,k),F=(n,b,d,s,k)=>P(n,'f',b,d,s,k);
@@ -2194,7 +2194,7 @@ a.insertAdjacentHTML('beforeend',h+'</div>');
 const save=()=>{const o=[...a.querySelectorAll('#hdrcfg [data-hk]')].filter(i=>!i.checked).map(i=>i.dataset.hk);o.push('tcfg');window.__hdrOff=o;dispatchEvent(new CustomEvent('hcfg',{detail:{off:o}}));setDoc(doc(db,'history','hdr'),{off:o,at:serverTimestamp()},{merge:true}).catch(()=>alert('সেভ হয়নি। Firestore নিয়মে history/hdr লেখার অনুমতি দিন।'))};
 a.querySelectorAll('#hdrcfg [data-hk]').forEach(i=>i.onchange=save);
 a.querySelectorAll('#hdrcfg [data-hall]').forEach(b=>b.onclick=()=>{a.querySelectorAll('#hdrcfg [data-hk]').forEach(i=>i.checked=b.dataset.hall==='1');save()})}
-const FXG=[['পরিবার',[['baby','🎉 আনন্দ সংবাদ (নবজাতক)']]],['ডিরেক্টরি',[['call','📞 কল বোতাম'],['wa','💬 হোয়াটসঅ্যাপ বোতাম']]],['ব্যানার (ঘোষণা বারে)',[['juma','🕌 জুমা মোবারক ব্যানার'],['bidh','◯ আইয়ামে বীজের রোজা রিমাইন্ডার']]],['ক্যালেন্ডারে নামাজ',[['salah','পাঁচ ওয়াক্ত নামাজের সময়'],['next','পরের নামাজের কাউন্টডাউন'],['qibla','🧭 কিবলার দিক']]],['আবহাওয়া ও ঝড়',[['stormn','⛈ ঝড়ের সতর্কতা (নোটিশ বোর্ড ও নোটিফিকেশন)'],['cyc','🌀 ম্যাপে ঘূর্ণিঝড় ট্যাব']]],['অ্যাপ ট্যুর',[['tour','🎓 ট্যুর বাটন (বন্ধ করলে AI কার্ড আগের মতো বড় হবে)']]]];
+const FXG=[['পরিবার',[['baby','🎉 আনন্দ সংবাদ (নবজাতক)']]],['ডিরেক্টরি',[['call','📞 কল বোতাম'],['wa','💬 হোয়াটসঅ্যাপ বোতাম']]],['ব্যানার (ঘোষণা বারে)',[['juma','🕌 জুমা মোবারক ব্যানার'],['bidh','◯ আইয়ামে বীজের রোজা রিমাইন্ডার']]],['ক্যালেন্ডারে নামাজ',[['salah','পাঁচ ওয়াক্ত নামাজের সময়'],['next','পরের নামাজের কাউন্টডাউন'],['qibla','🧭 কিবলার দিক']]],['আবহাওয়া ও ঝড়',[['stormn','⛈ ঝড়ের সতর্কতা (নোটিশ বোর্ড ও নোটিফিকেশন)'],['cyc','🌀 ম্যাপে ঘূর্ণিঝড় ট্যাব']]],['AI সহকারী',[['ai','🤖 স্মার্ট AI উত্তর (ইন্টারনেট লাগে; বন্ধ করলে শুধু অ্যাপের নিজস্ব উত্তর)']]],['অ্যাপ ট্যুর',[['tour','🎓 ট্যুর বাটন (বন্ধ করলে AI কার্ড আগের মতো বড় হবে)']]]];
 function fxAdm(){const a=$('adm');if(!a||$('fxcfg'))return;const off=new Set(window.__fxOff||[]);
 let h='<div id="fxcfg" style="margin-top:18px"><h3>নতুন ফিচার (চালু/বন্ধ)</h3><p class="note">এখানে বন্ধ করলে সবার ফোনে বন্ধ হয়ে যাবে।</p>';
 FXG.forEach(g=>{h+=`<h4 style="margin:12px 0 4px;font-size:13px;opacity:.8">${g[0]}</h4>`;g[1].forEach(k=>{h+=`<label style="display:flex;align-items:center;gap:8px;padding:5px 0"><input type="checkbox" data-fk="${k[0]}" ${off.has(k[0])?'':'checked'}> ${k[1]}</label>`})});
@@ -2715,7 +2715,7 @@ function askFindE(q){const T=askNz(q),nm=p=>askNz(askNm(p));
  const words=T.split(/[^a-z0-9]+/).filter(w=>w.length>=3&&!stop.has(w));if(!words.length)return[];
  let best=0,res=[];
  askPpl().forEach(p=>{const W2=nm(p).split(' ').filter(w=>w.length>=3&&!stop.has(w)&&cnt[w]<askPpl().length*0.3);let s=0;W2.forEach(t=>{if(words.some(w=>t.startsWith(w)||w.startsWith(t)))s++});if(s>best){best=s;res=[p]}else if(s&&s==best)res.push(p)});return res}
-function askAnswerEn(q){const T=askNz(q),P=askFindE(q);const has=r=>r.test(T);
+function askAnswerEn(q){const T=askNz(q);let P=askFindE(q);{const m=askMine(q,P,true);if(m.ans)return m.ans;P=m.P}const has=r=>r.test(T);
  const relW=/relat|\bto\b|between|\bof\b|how is|who is|what is/;
  if(P.length>1&&P.length<=6&&!(P.length==2&&has(relW)))return `More than one name matched. Who do you mean?<br>${askLsE(P)}`;
  if(P.length==2&&has(relW)){let r=null;try{r=rel(P[0],P[1])}catch(e){}let rt='';if(r){try{rt=Q[String(r.t).trim()]||relEn(r.t)}catch(e){rt=String(r.t)}}return r?`${askLkE(P[1])} is ${askLkE(P[0])}'s <b>${esc(rt)}</b>.`:'I could not find a blood relation between these two in the family tree.'}
@@ -2784,7 +2784,7 @@ function askPersonExtra(p,T0,en){const K=(b,e)=>en?e.test(T0):new RegExp(askNz(b
  return null}
 function askApp(q,en){const Q=askNz(q),K=(b,e)=>en?e.test(Q):new RegExp(askNz(b.source)).test(Q),N=n=>en?String(n):bn(n),T=(b,e)=>en?e:b,LK=en?askLkE:askLk,LS=en?askLsE:askLs,D=askData(),P=askPpl(),X=v=>esc(en?askEnT(v):v);
  const NOTLOADED=T('এই তথ্য এখনও লোড হয়নি। সংশ্লিষ্ট ট্যাবটা একবার খুলে আবার জিজ্ঞাসা করুন।','This data has not loaded yet. Open the related tab once, then ask again.');
- if(K(/কী কী (জিজ্ঞেস|জিজ্ঞাসা|প্রশ্ন|জানতে|করতে পার|পারো)|কি কি (জিজ্ঞেস|জিজ্ঞাসা|প্রশ্ন|জানতে|করতে পার|পারো)|সাহায্য|ফিচার|হেল্প|তুমি কী|আপনি কী/,/what can (you|i)|\bhelp\b|features|how to use|what do you know/))return T('আমি অ্যাপের এই তথ্যগুলো থেকে উত্তর দিতে পারি:<br>• সদস্য: বাবা, মা, সন্তান, ভাইবোন, চাচা-ফুফু, চাচাতো-ফুফাতো ভাইবোন, নাতি-নাতনি, বয়স, জন্ম-মৃত্যু, ফোন, ঠিকানা, রক্তের গ্রুপ, পেশা, শিক্ষা, প্রজন্ম<br>• দুজনের সম্পর্ক, জন্মদিন, মৃত্যুবার্ষিকী, মরহুম সদস্য<br>• নোটিশ ও অনুষ্ঠান, ভোট, জরুরি রক্তের অনুরোধ<br>• চাঁদা ও হিসাব, ডকুমেন্ট, গ্যালারি, টাইমলাইন, বংশের ইতিহাস<br>• পরিসংখ্যান: মোট সদস্য, সবচেয়ে বয়স্ক/ছোট, কার সবচেয়ে বেশি সন্তান<br>• যেকোনো শব্দ লিখে সব তথ্যে খোঁজা, যেমন "ডাক্তার", "ঢাকা"','I can answer from these parts of the app:<br>• Members: father, mother, children, siblings, uncles/aunts, cousins, grandchildren, age, birth/death, phone, address, blood group, occupation, education, generation<br>• Relation between two people, birthdays, death anniversaries, deceased members<br>• Notices and events, polls, urgent blood requests<br>• Contributions and accounts, documents, gallery, timeline, family history<br>• Statistics: total members, oldest/youngest, most children<br>• Type any word to search everything, e.g. “doctor”, “Dhaka”');
+ if(K(/কী কী (জিজ্ঞেস|জিজ্ঞাসা|প্রশ্ন|জানতে|করতে পার|পারো)|কি কি (জিজ্ঞেস|জিজ্ঞাসা|প্রশ্ন|জানতে|করতে পার|পারো)|সাহায্য|ফিচার|হেল্প|তুমি কী|আপনি কী/,/what can (you|i)|\bhelp\b|features|how to use|what do you know/))return T('আমি অ্যাপের এই তথ্যগুলো থেকে উত্তর দিতে পারি:<br>• সদস্য: বাবা, মা, সন্তান, ভাইবোন, চাচা-ফুফু, চাচাতো-ফুফাতো ভাইবোন, নাতি-নাতনি, বয়স, জন্ম-মৃত্যু, ফোন, ঠিকানা, রক্তের গ্রুপ, পেশা, শিক্ষা, প্রজন্ম<br>• দুজনের সম্পর্ক, জন্মদিন, মৃত্যুবার্ষিকী, মরহুম সদস্য<br>• নোটিশ ও অনুষ্ঠান, ভোট, জরুরি রক্তের অনুরোধ<br>• চাঁদা ও হিসাব, ডকুমেন্ট, গ্যালারি, টাইমলাইন, বংশের ইতিহাস<br>• পরিসংখ্যান: মোট সদস্য, সবচেয়ে বয়স্ক/ছোট, কার সবচেয়ে বেশি সন্তান<br>• নিজের প্রোফাইল জিমেইলের সাথে যুক্ত থাকলে "গোলেবক্স খান আমার কি হয়?" বা "আমার ছেলে কারা?"<br>• যেকোনো শব্দ লিখে সব তথ্যে খোঁজা, যেমন "ডাক্তার", "ঢাকা"','I can answer from these parts of the app:<br>• Members: father, mother, children, siblings, uncles/aunts, cousins, grandchildren, age, birth/death, phone, address, blood group, occupation, education, generation<br>• Relation between two people, birthdays, death anniversaries, deceased members<br>• Notices and events, polls, urgent blood requests<br>• Contributions and accounts, documents, gallery, timeline, family history<br>• Statistics: total members, oldest/youngest, most children<br>• If your profile is linked to your Google account: “What is Forman Khan to me?” or “my sons”<br>• Type any word to search everything, e.g. “doctor”, “Dhaka”');
  const yr=(bd2en(Q).match(/(^|[^0-9])(1[5-9]\d\d|20\d\d)(?![0-9])/)||[])[2];
  if(yr&&K(/জন্ম|জন্মেছে|জন্মগ্রহণ/,/born|birth/)){const R=P.filter(p=>{const x=askSafe(()=>xpd(p.b));return x&&x.y==+yr&&!askSafe(()=>hyHid(p))});return R.length?T(`${N(yr)} সালে জন্ম ${N(R.length)} জনের: `,`${R.length} born in ${yr}: `)+LS(R):T(`${N(yr)} সালে জন্মের কোনো তথ্য পাইনি।`,`No one born in ${yr} found.`)}
  if(yr||K(/টাইমলাইন|সময়রেখা/,/timeline|what happened/)){const tl=D.tl.slice().sort((a,b)=>(+a.y||0)-(+b.y||0));const R=yr?tl.filter(x=>+x.y==+yr):tl;if(R.length)return (yr?T(`${N(yr)} সালের ঘটনা:`,`Events in ${yr}:`):T('খান বংশের টাইমলাইন:','Khan family timeline:'))+'<br>'+R.slice(0,12).map(x=>`• <b>${N(x.y)}</b> — ${esc(x.t||'')}${x.d?' ('+esc(askCut(x.d,120))+')':''}`).join('<br>');if(!yr)return T('টাইমলাইনে এখনও কোনো ঘটনা নেই।','The timeline has no events yet.')}
@@ -2823,7 +2823,28 @@ function askSearchAll(q,en){const Q=askNz(q),P=askPpl(),D=askData();
  const pl=best(D.polls,x=>(x.q||'')+' '+askArr(x.o).join(' '));if(pl.length)out.push('🗳 '+T('ভোট:','Polls:')+'<br>'+pl.slice(0,2).map(x=>'• '+esc(x.q||'')).join('<br>'));
  const hl=D.hist?D.hist.split(/\r?\n/).map(s=>s.replace(/^\s*[•●▪\-–—]\s*/,'').trim()).filter(s=>s.length>8):[],hh=best(hl,s=>s);if(hh.length)out.push('📜 '+T('ইতিহাস থেকে:','From the history:')+'<br>'+hh.slice(0,3).map(s=>'• '+esc(askCut(s,200))).join('<br>'));
  return out.length?out.join('<br><br>'):null}
-function askAnswer(q){if(askIsEn(q))return askAnswerEn(q);const Q=askNz(q),P=askFind(q);let o='';
+/* ===== "আমার/my": নিজের আইডি (জিমেইল দিয়ে দাবি করা প্রোফাইল) থেকে সম্পর্ক ও তথ্য ===== */
+const askMeP=()=>{const u=askSafe(()=>me);return u?askPpl().find(p=>p.ouid&&p.ouid===u.uid)||null:null};
+function askMine(q,P,en){const QQ=askNz(q),nz=r=>new RegExp(askNz(r.source));
+ const mine=en?/\b(my|me|mine)\b|\bi am\b|\bam i\b|\bwhat am i\b/.test(QQ):nz(/আমার|আমি|আমাকে/).test(QQ);
+ if(!mine)return{P};
+ const relw=en?/relat|\bto me\b|\bam i to\b|how is .* related|what am i to/.test(QQ):nz(/সম্পর্ক|কী হয়|কি হয়|কে হন|কি হন|কী হন|কী হই|কি হই|কে হই|কী লাগে|কি লাগে|আত্মীয়/).test(QQ);
+ const fam=en?/father|mother|\bson|daughter|child|brother|sister|sibling|wife|husband|spouse|grand|uncle|aunt|cousin|\bage\b|born|birth|address|phone|blood|job|occupation|educat|generation|relat/.test(QQ):nz(/বাবা|মা\b|ছেলে|মেয়ে|সন্তান|ভাই|বোন|স্ত্রী|স্বামী|দাদা|চাচা|ফুফু|নাতি|বয়স|জন্ম|ঠিকানা|ফোন|রক্ত|পেশা|শিক্ষা|প্রজন্ম|সম্পর্ক/).test(QQ);
+ const meP=askMeP(),T=(b,e)=>en?e:b;
+ const NOLINK=T('আপনার প্রোফাইল এখনও আপনার জিমেইলের সাথে যুক্ত নেই। বংশবৃক্ষে নিজের নাম খুঁজে প্রোফাইলে "এটা আমার প্রোফাইল" চাপুন, তারপর আবার জিজ্ঞাসা করুন।','Your profile is not linked to your Google account yet. Find your name in the tree, open your profile and tap “This is my profile”, then ask again.');
+ const others=meP?P.filter(x=>x.id!==meP.id):P;
+ if(relw&&others.length>=2)return{ans:T('একাধিক নাম মিলেছে, কার সাথে সম্পর্ক জানতে চান?<br>','More than one name matched. Whose relation do you want?<br>')+(en?askLsE:askLs)(others.slice(0,6))};
+ if(relw&&others.length==1){
+  if(!meP)return{ans:NOLINK};
+  const o=others[0];let f=null,b=null;try{f=rel(meP,o)}catch(e){}try{b=rel(o,meP)}catch(e){}
+  const tr=r=>{if(!r)return '';if(!en)return esc(r.t);try{return esc(Q[String(r.t).trim()]||relEn(r.t))}catch(e){return esc(String(r.t))}};
+  if(!f&&!b)return{ans:T(`${askLk(o)}-এর সাথে আপনার বংশবৃক্ষে রক্তের সম্পর্ক খুঁজে পাইনি।`,`I could not find a blood relation between you and ${askLkE(o)} in the tree.`)};
+  return{ans:en?`${askLkE(o)} is your <b>${tr(f)}</b>.${b?`<br>You are ${askLkE(o)}'s <b>${tr(b)}</b>.`:''}`:`${askLk(o)} আপনার <b>${tr(f)}</b>।${b?`<br>আপনি ${askLk(o)}-এর <b>${tr(b)}</b>।`:''}`}}
+ if(others.length==0){
+  if(meP)return{P:[meP]};
+  if(relw||fam)return{ans:NOLINK}}
+ return{P}}
+function askAnswer(q){if(askIsEn(q))return askAnswerEn(q);const Q=askNz(q);let P=askFind(q);let o='';{const m=askMine(q,P,false);if(m.ans)return m.ans;P=m.P}
  const one=P.length==1?P[0]:null,has=r=>new RegExp(askNz(r.source)).test(Q);
  if(P.length>1&&P.length<=6&&!(P.length==2&&has(/সম্পর্ক|কী হয়|কি হয়|কে হন/)))return `একাধিক নাম মিলেছে, কার কথা বলছেন?<br>${askLs(P)}`;
  if(P.length==2&&has(/সম্পর্ক|কী হয়|কি হয়|কে হন|কি হন|কী হন/)){let r=null;try{r=rel(P[0],P[1])}catch(e){}return r?`${askLk(P[1])} হলেন ${askLk(P[0])}-এর <b>${esc(r.t)}</b>।`:'এই দুজনের বংশবৃক্ষে রক্তের সম্পর্ক খুঁজে পাইনি।'}
@@ -2854,17 +2875,59 @@ function askAnswer(q){if(askIsEn(q))return askAnswerEn(q);const Q=askNz(q),P=ask
   if(W.length){const lines=hb.split(/\r?\n/).map(s=>s.replace(/^\s*[•●▪\-–—]\s*/,'').trim()).filter(s=>s.length>8);const sc=lines.map(l=>{const n=askNz(l);return{l,s:W.filter(w=>n.includes(w.length>4?w.slice(0,w.length-1):w)).length}}).filter(z=>z.s>0).sort((a,b)=>b.s-a.s).slice(0,3);if(sc.length)return 'ইতিহাস থেকে:<br>'+sc.map(z=>'• '+esc(z.l)).join('<br>')}}
  {const x=askSearchAll(q,false);if(x)return x}
  return 'এই প্রশ্নের উত্তর অ্যাপের তথ্যে খুঁজে পাইনি। নাম লিখে জিজ্ঞাসা করুন, যেমন: "ফরমান খানের ছেলে কারা?" অথবা "অ্যাপে কী কী জিজ্ঞেস করা যায়?" লিখুন।'}
+/* ===== স্মার্ট উত্তর: বংশের তথ্য সারাংশ করে Worker-এর মাধ্যমে মডেলকে জিজ্ঞেস করা ===== */
+const askHist=[];
+function askCtx(){const P=askPpl();if(askCtx._c&&Date.now()-askCtx._t<60000&&askCtx._n===P.length)return askCtx._c;
+ const dep=p=>{let d=1,x=p;while(x.par){d++;x=x.par}return d},L=[];
+ P.forEach(p=>{const f=[p.n+(p.ne?' ('+p.ne+')':''),p.g=='m'?'পুরুষ':'মহিলা','প্রজন্ম '+dep(p)];
+  if(p.par)f.push('বাবা: '+p.par.n);const m=askSafe(()=>momOf(p));if(m)f.push('মা: '+m.n);
+  const s=askSafe(()=>sps(p))||[];if(s.length)f.push((p.g=='m'?'স্ত্রী: ':'স্বামী: ')+s.join(' ও '));
+  if((p.k||[]).length)f.push('সন্তান: '+p.k.map(c=>c.n).join(', '));
+  const b=askSafe(()=>bdv(p));if(b)f.push('জন্ম: '+b);if(p.d)f.push('মৃত্যু: '+p.d);
+  if(p.nk)f.push('ডাকনাম: '+p.nk);if(p.job)f.push('পেশা: '+p.job);if(p.addr)f.push('ঠিকানা: '+p.addr);if(p.ca)f.push('বর্তমান ঠিকানা: '+p.ca);if(p.bg)f.push('রক্ত: '+p.bg);
+  const ed=(Array.isArray(p.edus)?p.edus.filter(x=>x&&x.d&&!x.pv).map(x=>x.d+(x.i?' - '+x.i:'')):(p.edu?[p.edu]:[]));if(ed.length)f.push('শিক্ষা: '+ed.join('; '));
+  if(p.about)f.push('পরিচিতি: '+askCut(p.about,140));L.push(f.join(' | '))});
+ const D=askData(),S=[];
+ S.push('আজকের তারিখ: '+new Date().toLocaleDateString('bn-BD',{dateStyle:'full'})+' ('+new Date().toISOString().slice(0,10)+')');
+ S.push('মোট সদস্য: '+P.length+' (ছেলে '+P.filter(p=>p.g=='m').length+', মেয়ে '+P.filter(p=>p.g=='f').length+', জীবিত '+P.filter(p=>!p.d).length+')');
+ S.push('## সদস্য তালিকা (প্রতি লাইনে একজন)\n'+L.join('\n'));
+ if(D.ntc.length)S.push('## চালু নোটিশ\n'+D.ntc.slice(0,8).map(x=>'- '+askCut(x.text,160)).join('\n'));
+ if(D.polls.length)S.push('## ভোট\n'+D.polls.slice(0,3).map(x=>{const v=Object.values(x.votes||{});return '- '+x.q+': '+askArr(x.o).map((o,i)=>o+' '+v.filter(z=>z==i).length).join(', ')}).join('\n'));
+ if(D.tl.length)S.push('## টাইমলাইন\n'+D.tl.slice().sort((a,b)=>(+a.y||0)-(+b.y||0)).slice(0,40).map(x=>'- '+x.y+': '+x.t+(x.d?' ('+askCut(x.d,100)+')':'')).join('\n'));
+ if(D.funds.length){const c={};D.funds.forEach(x=>{const k=x.c||'সাধারণ';(c[k]=c[k]||{i:0,o:0});x.k=='out'?(c[k].o+=+x.a||0):(c[k].i+=+x.a||0)});S.push('## চাঁদা ও হিসাব (ফান্ড অনুযায়ী মোট)\n'+Object.keys(c).map(k=>'- '+k+': জমা ৳'+c[k].i+', খরচ ৳'+c[k].o).join('\n'))}
+ if(D.hist)S.push('## বংশের ইতিহাস\n'+D.hist.slice(0,3000));
+ askCtx._c=S.join('\n\n').slice(0,90000);askCtx._t=Date.now();askCtx._n=P.length;return askCtx._c}
+async function askAI(q,hint){const ep=window.KHAN_AI_ENDPOINT||'',u=askSafe(()=>me);if(!ep||!u)return null;
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),25000);
+ try{const tok=await u.getIdToken(),mp=askMeP();
+  const r=await fetch(ep,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+tok},body:JSON.stringify({q,hint,hist:askHist.slice(-6),ctx:askCtx(),asker:mp?mp.n:''})});
+  if(r.status==429)return{limit:1};if(!r.ok)return null;const j=await r.json();return j&&j.a?{a:String(j.a)}:null}
+ catch(e){return null}finally{clearTimeout(tm)}}
+function askFmtAi(t){t=String(t||'');
+ const nm=new Map();askPpl().forEach(p=>{[p.n,p.ne].forEach(n=>{n=String(n||'').trim();if(n.length>=4&&!nm.has(n))nm.set(n,p.id)})});
+ const keys=[...nm.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+ let h='';if(keys.length){const re=new RegExp(keys.join('|'),'g');let i=0,m;while((m=re.exec(t))){h+=esc(t.slice(i,m.index))+`<a href="#" data-aid="${esc(nm.get(m[0]))}">${esc(m[0])}</a>`;i=m.index+m[0].length}h+=esc(t.slice(i))}else h=esc(t);
+ return h.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\r?\n/g,'<br>').replace(/(^|<br>)\s*[*\-•]\s+/g,'$1• ')}
 function askOpen(){let d=document.getElementById('askDlg');
  if(d&&d.dataset.lg!==lang){d.remove();d=null}
- if(!d){d=document.createElement('dialog');d.id='askDlg';d.dataset.lg=lang;d.innerHTML=`<div class="akh"><b>🤖 ${TL('অ্যাপে জিজ্ঞাসা','Ask the app')}</b><button type="button" class="alt sm" id="akx" aria-label="বন্ধ">✕</button></div><div class="akl" id="akl"></div><div class="akc" id="akc"></div><div class="akf"><input class="i" id="akq" placeholder="${TX('প্রশ্ন লিখুন…','Type your question…')}" autocomplete="off"><button id="akg" type="button">${TL('জিজ্ঞাসা','Ask')}</button></div>`;document.body.appendChild(d);
+ if(!d){d=document.createElement('dialog');d.id='askDlg';d.dataset.lg=lang;d.innerHTML=`<div class="akh"><b>🌳 ${TL('খান বংশ সহকারী','Khan Family Assistant')}</b><button type="button" class="alt sm" id="akx" aria-label="বন্ধ">✕</button></div><div class="akl" id="akl"></div><div class="akc" id="akc"></div><div class="akf"><input class="i" id="akq" placeholder="${TX('বংশ নিয়ে যেকোনো প্রশ্ন লিখুন…','Ask anything about the family…')}" autocomplete="off"><button id="akg" type="button">${TL('জিজ্ঞাসা','Ask')}</button></div>`;document.body.appendChild(d);
   const log=d.querySelector('#akl'),inp=d.querySelector('#akq');
   const add=(c,h)=>{const m=document.createElement('div');m.className='akm '+c;m.innerHTML=h;log.appendChild(m);log.scrollTop=log.scrollHeight};
-  const go=()=>{const q=inp.value.trim();if(!q)return;inp.value='';add('u',esc(q));let a;try{a=askAnswer(q)}catch(e){console.error(e);a='দুঃখিত, উত্তর বের করা গেল না।'}add('b',a)};
+  let busy=0;const plain=h=>{const t=document.createElement('div');t.innerHTML=h;return (t.textContent||'').trim()};
+  const go=async()=>{const q=inp.value.trim();if(!q||busy)return;inp.value='';add('u',esc(q));
+   let a=null;try{a=askAnswer(q)}catch(e){console.error(e)}
+   const pa=a?plain(a):'',clar=/^(একাধিক নাম মিলেছে|More than one name matched|আপনার প্রোফাইল এখনও|Your profile is not linked)/.test(pa),miss=!a||/^(এই প্রশ্নের উত্তর অ্যাপের তথ্যে খুঁজে পাইনি|I could not find an answer)/.test(pa),sens=/ফোন|মোবাইল|নম্বর|নাম্বার|ইমেইল|মেইল|phone|mobile|number|e-?mail|contact/i.test(q),off=(window.__fxOff||[]).includes('ai');
+   if(!off&&!sens&&!clar&&window.KHAN_AI_ENDPOINT&&navigator.onLine!==false){busy=1;const ty=document.createElement('div');ty.className='akm b';ty.textContent=TX('খুঁজছি…','Searching…');log.appendChild(ty);log.scrollTop=log.scrollHeight;
+    const r=await askAI(q,miss?'':askCut(pa,900));ty.remove();busy=0;
+    if(r&&r.a){askHist.push({r:'u',t:q},{r:'b',t:r.a});add('b',askFmtAi(r.a));return}
+    if(r&&r.limit&&a){add('b',a+'<br><small>'+TX('আজকের স্মার্ট উত্তরের সীমা শেষ, সাধারণ উত্তর দেখানো হলো।','Smart-answer limit reached, showing the basic answer.')+'</small>');return}}
+   if(!a)a=TX('দুঃখিত, উত্তর বের করা গেল না।','Sorry, I could not work out an answer.');
+   askHist.push({r:'u',t:q},{r:'b',t:plain(a)});add('b',a)};
   d.querySelector('#akg').onclick=go;inp.onkeydown=e=>{if(e.key=='Enter')go()};d.querySelector('#akx').onclick=()=>d.close();
   d.querySelector('#akc').innerHTML=(lang=='en'?['Whose birthday is this month?','How many members in total?','Whose birthday is today?']:['এ মাসে কার জন্মদিন?','মোট সদস্য কত জন?','আজ কার জন্মদিন?']).map(x=>`<button type="button" class="akp">${x}</button>`).join('');
   d.querySelector('#akc').onclick=e=>{const b=e.target.closest('.akp');if(b){inp.value=b.textContent;go()}};
   log.onclick=e=>{const a=e.target.closest('[data-aid]');if(a){e.preventDefault();const p=map[a.dataset.aid];if(p){d.close();show(p)}}};
-  add('b',TL('আমি শুধু এই অ্যাপের তথ্য থেকে উত্তর দিই। নাম লিখে জিজ্ঞাসা করুন, যেমন: "ফরমান খানের ছেলে কারা?", "বেলওয়ারি খান ও গোলেবক্স খানের সম্পর্ক কী?"','I answer only from this app’s data. Ask with a name, for example: “Who are Forman Khan’s sons?” or “Birthdays this month”. Questions in English get English answers.'))}
+  add('b',TL('আমি খান বংশের সহকারী। বংশ নিয়ে যা জানতে চান নিজের মতো করে লিখুন, যেমন: "ফরমান খানের নাতিরা কে কে?", "আমার চাচাতো ভাই কারা?", "এ মাসে কার জন্মদিন?"','I am the Khan family assistant. Ask anything about the family in your own words, e.g. “Who are Forman Khan’s grandchildren?”, “Who are my cousins?”, “Whose birthday is this month?”'))}
  try{xBloodSub()}catch(e){}try{xDuaSub()}catch(e){}
  if(!d.open)d.showModal();setTimeout(()=>{try{d.querySelector('#akq').focus()}catch(e){}},50)}
 try{const ab=document.getElementById('askCard');if(ab){ab.onclick=askOpen;ab.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();askOpen()}}}}catch(e){}
