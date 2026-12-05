@@ -5000,6 +5000,12 @@ html[data-gfx="u"] header#hdr .ttl{text-shadow:0 2px 14px rgba(0,0,0,.7),0 0 26p
  html[data-gfx="u"] button:not(.on):hover{filter:brightness(1.1)}
 }
 .lnk{cursor:pointer}.px .row .bdl{display:block;font-size:12px;opacity:.8;margin-top:2px;text-align:right}.spy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 4px;font-size:14px}.sibd{margin-top:10px;border-top:1px solid rgba(255,255,255,.1)}.sibd summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:12px 2px;cursor:pointer;color:#eef2ff;font-weight:500}.sibd summary::-webkit-details-marker{display:none}.sibd .sibc{font-style:normal;font-size:22px;line-height:1;opacity:.7;transition:transform .2s}.sibd[open] .sibc{transform:rotate(90deg)}.sibd .sibl{padding-bottom:4px}
+/* স্ক্রল ল্যাগ: ট্যাব বারে ব্লার ও অ্যানিমেশন বন্ধ (বারটা এমনিতেই স্থির, ব্লারের কাজ নেই) */
+html:not([data-ui="pc"]) #app>.tabs,html:not([data-ui="pc"]):not([data-gfx="n"]):not(.lite):not(.lite2) #app>.tabs,html[data-gfx="u"] .tabs{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.tabs button.on,html[data-gfx="u"] .tabs button.on{animation:none!important}
+.tabs button{transition:background-color .2s,color .2s!important}
+.tabs button:hover{transform:none!important}
+html.hx-scr .tkt,html.hx-scr .tkt *{animation-play-state:paused!important}
 </style>
 <script id="hx-adapt-js">
 (function(){var R=document.documentElement,L=function(k){try{return localStorage.getItem(k)}catch(e){return null}},S=function(k,v){try{localStorage.setItem(k,v)}catch(e){}},D=function(k){try{localStorage.removeItem(k)}catch(e){}};
