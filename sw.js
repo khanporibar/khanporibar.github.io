@@ -1,7 +1,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'khan-family-';
-const CACHE_NAME = CACHE_PREFIX + 'v212';
+const CACHE_NAME = CACHE_PREFIX + 'v214';
 
 const SCOPE = new URL(self.registration.scope);
 const ROOT_URL = SCOPE.href;                         // e.g. https://site/
@@ -13,9 +13,10 @@ const OPTIONAL = ['manifest.webmanifest', BADGE].concat(Object.values(ICONS));  
 
 // Versioned, never-changing files (Firebase SDK 10.14.1, font binaries): once cached they are never downloaded again.
 const FIREBASE_BASE = 'https://www.gstatic.com/firebasejs/10.14.1/';
-const PRECACHE_EXTERNAL = ['firebase-app.js', 'firebase-auth.js', 'firebase-firestore.js'].map(f => FIREBASE_BASE + f);
+const PRECACHE_EXTERNAL = ['firebase-app.js', 'firebase-auth.js', 'firebase-firestore.js'].map(f => FIREBASE_BASE + f)
+  .concat('https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js');
 function isImmutable(url) {
-  return url.hostname === 'fonts.gstatic.com' || (url.hostname === 'www.gstatic.com' && url.pathname.startsWith('/firebasejs/'));
+  return url.href === 'https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js' || url.hostname === 'fonts.gstatic.com' || (url.hostname === 'www.gstatic.com' && url.pathname.startsWith('/firebasejs/'));
 }
 const STATIC_DESTINATIONS = new Set(['script', 'style', 'image', 'font', 'worker', 'manifest']);
 const APPROVED_EXTERNAL = new Set(['www.gstatic.com', 'fonts.googleapis.com', 'fonts.gstatic.com']);

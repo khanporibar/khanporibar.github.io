@@ -3985,12 +3985,12 @@ function calc(d,la,lo){
  const ph=180-D-6.289*sn(Mm)+2.1*sn(M)-1.274*sn(2*D-Mm)-0.658*sn(2*D)-0.214*sn(2*Mm)-0.11*sn(D);
  const k=(1+cs(ph))/2,age=nm(lm-ls)/360*29.530589;
  const mo=eq(lm,bm),su=eq(ls,0),lst=nm(280.46061837+360.98564736629*(JD-2451545)+lo);
- const hor=e=>{const h=lst-e.ra,alt=Math.asin(sn(la)*sn(e.dec)+cs(la)*cs(e.dec)*cs(h))/RD,az=nm(Math.atan2(sn(h),cs(h)*sn(la)-Math.tan(e.dec*RD)*cs(la))/RD+180);return{alt,az,h}};
+ const hor=e=>{const h=lst-e.ra,alt=Math.asin(sn(la)*sn(e.dec)+cs(la)*cs(e.dec)*cs(h))/RD,az=nm(Math.atan2(sn(h),cs(h)*sn(la)-Math.tan(e.dec*RD)*cs(la))/RD+180);const H0=Math.acos(Math.max(-.99,Math.min(.99,-Math.tan(la*RD)*Math.tan(e.dec*RD))))/RD,x=70+220*(nm(h+180)-180+H0)/(2*H0);return{alt,az,h,x}};
  const hm=hor(mo),hs=hor(su);hm.alt-=0.95*cs(hm.alt);
  const da=(su.ra-mo.ra)*RD,chi=Math.atan2(cs(su.dec)*Math.sin(da),sn(su.dec)*cs(mo.dec)-cs(su.dec)*sn(mo.dec)*Math.cos(da))/RD;
  const q=Math.atan2(sn(hm.h),Math.tan(la*RD)*cs(mo.dec)-sn(mo.dec)*cs(hm.h))/RD;
  const zen=(chi-q)*RD;
- return{k,age,alt:hm.alt,az:hm.az,sunAlt:hs.alt,sunAz:hs.az,rot:Math.atan2(-Math.cos(zen),-Math.sin(zen))/RD};
+ return{k,age,alt:hm.alt,az:hm.az,mx:hm.x,sx:hs.x,sunAlt:hs.alt,sunAz:hs.az,rot:Math.atan2(-Math.cos(zen),-Math.sin(zen))/RD};
 }
 function sunTod(c){const a=c.sunAlt;return a>=6?'day':a>=-6?(c.sunAz<180?'dawn':'dusk'):'night'}
 const realTod=()=>{const w=where();return sunTod(calc(new Date(),w.la,w.lo))};
@@ -4012,9 +4012,9 @@ function setPal(a,morning){const tw=morning?PAL.dawn:PAL.dusk,p=a>=14?PAL.day:a>
 let firstSun=true;
 function placeSun(c,t,preview){
  const S=H.querySelector('.sun');if(!S)return;
- let a=c.sunAlt,z=c.sunAz;
- if(preview){if(t==='day'){a=55;z=180}else if(t==='dawn'){a=3;z=100}else if(t==='dusk'){a=3;z=255}else a=-30}
- const on=a>-9,p=skyXY(a,z),f=Math.max(0,Math.min(1,(a+8)/7));
+ let a=c.sunAlt,z=c.sunAz,px=c.sx;
+ if(preview){if(t==='day'){a=55;z=180}else if(t==='dawn'){a=3;z=100}else if(t==='dusk'){a=3;z=255}else a=-30;px=z}
+ const on=a>-9,p=skyXY(a,px),f=Math.max(0,Math.min(1,(a+8)/7));
  window.hxSun={x:p.x,y:p.y,on,f};
  H.style.setProperty('--sunc',sunCol(a));
  setPal(a,z<180);
@@ -4027,7 +4027,7 @@ let first=true,amt=0,storm=false,fog=false;
 function update(){
  const n=new Date(),w=where(),c=calc(n,w.la,w.lo),t=H.dataset.tod||realTod(n.getHours()*60+n.getMinutes());
  const preview=t!==realTod(n.getHours()*60+n.getMinutes());
- let up=c.alt>-4,mAlt=c.alt,mAz=c.az;
+ let up=c.alt>-4,mAlt=c.alt,mAz=c.mx;
  if(preview&&!up&&t!=='day'){up=true;mAlt=40;mAz=150}
  const mp=skyXY(mAlt,mAz),x=mp.x,my=mp.y,y=my;
  placeSun(c,t,preview);
@@ -5043,4 +5043,59 @@ html.hx-scr .tkt,html.hx-scr .tkt *{animation-play-state:paused!important}
  if(document.body)boot();else addEventListener('DOMContentLoaded',boot);
 })();
 </script>
+<script id="eclipse">(function(){
+const URL_='https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js',H=document.getElementById('hdr');
+let A=null,key='',list=[];
+const where=()=>{let w=window.hxLoc;if(!w)try{w=JSON.parse(localStorage.getItem('hxloc'))}catch(e){}return w&&isFinite(+w.la)&&isFinite(+w.lo)?{la:+w.la,lo:+w.lo,own:!window.hxApprox}:{la:23.8,lo:90.4,own:false}};
+function moonUp(t,o){const e=A.Equator(A.Body.Moon,t,o,true,true);return A.Horizon(t,o,e.ra,e.dec,'normal').altitude>0}
+function build(){
+ const w=where(),k=w.la.toFixed(1)+','+w.lo.toFixed(1)+','+new Date().toDateString();
+ if(!A||k===key)return;key=k;list=[];
+ const o=new A.Observer(w.la,w.lo,0),now=new Date(),from=new Date(now-864e5);
+ let s=A.SearchLocalSolarEclipse(from,o);
+ for(let i=0;i<8&&list.length<3;i++){
+  const b=s.partial_begin.time.date,e=s.partial_end.time.date;
+  if(e>now&&[s.partial_begin,s.peak,s.partial_end].some(x=>x.altitude>0))list.push({sun:true,kind:s.kind,b,p:s.peak.time.date,e,ob:s.obscuration});
+  s=A.NextLocalSolarEclipse(s.peak.time,o);
+ }
+ let m=A.SearchLunarEclipse(from),n=0;
+ for(let i=0;i<30&&n<4;i++){
+  const p=m.peak.date,half=(m.kind==='penumbral'?m.sd_penum:m.sd_partial)*6e4,b=new Date(+p-half),e=new Date(+p+half);
+  let seen=false;for(let t=+b;t<=+e&&!seen;t+=6e5)seen=moonUp(new Date(t),o);
+  if(e>now&&seen){list.push({sun:false,kind:m.kind,b,p,e,ob:m.kind==='penumbral'?0:m.obscuration,o});n++}
+  m=A.NextLunarEclipse(m.peak);
+ }
+ list.sort((a,b)=>a.p-b.p);
+}
+const D=d=>d.toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'}),T=d=>d.toLocaleTimeString('bn-BD',{hour:'numeric',minute:'2-digit'});
+const KD={total:'পূর্ণ',partial:'আংশিক',annular:'বলয়',penumbral:'উপচ্ছায়া'};
+function html(){
+ if(!A)return'<b>গ্রহণ</b><p>হিসাব লোড হয়নি। ইন্টারনেট চালু করে আবার খুলুন।</p>';
+ const w=where();
+ return'<b>আপনার এলাকায় আসন্ন গ্রহণ</b><p><small>'+(w.own?'আপনার লোকেশন অনুযায়ী':'আনুমানিক লোকেশন অনুযায়ী। সঠিক ফলের জন্য লোকেশন চালু করুন')+'</small></p>'+list.map(x=>'<p>'+(x.sun?'☀️ ':'🌙 ')+'<b>'+KD[x.kind]+(x.sun?' সূর্যগ্রহণ':' চন্দ্রগ্রহণ')+'</b><br>'+D(x.p)+'<br>শুরু '+T(x.b)+' · সর্বোচ্চ '+T(x.p)+' · শেষ '+T(x.e)+(x.ob?'<br>ঢাকা পড়বে প্রায় '+Math.max(1,Math.round(x.ob*100)).toLocaleString('bn-BD')+'%':'<br>খালি চোখে প্রায় বোঝা যায় না')+'</p>').join('')+'<p><small>চাঁদ বা সূর্য দিগন্তের নিচে থাকলে সেই অংশ দেখা যাবে না। গ্রহণের চশমা ছাড়া সূর্যের দিকে তাকাবেন না।</small></p>';
+}
+function inject(){const c=document.querySelector('.cal-dialog');if(!c||c.querySelector('.ecl-box'))return;try{build()}catch(e){console.warn(e)}const d=document.createElement('div');d.className='ecl-box';d.style.cssText='margin:12px 0;padding:12px;border:1px solid #ffffff33;border-radius:14px;font-size:13px';d.innerHTML=html();c.appendChild(d)}
+/* হেডারের সূর্য/চাঁদে ছায়া */
+const NS='http://www.w3.org/2000/svg';
+function paint(){
+ H.querySelectorAll('.ecl-sh').forEach(x=>x.remove());
+ if(!A)return;build();const now=new Date();
+ for(const x of list){
+  if(now<x.b||now>x.e)continue;
+  const G=H.querySelector(x.sun?'.sun':'#hxMoon');if(!G||(!x.sun&&!moonUp(now,x.o)))continue;
+  const cx=x.sun?62:0,cy=x.sun?30:0,f=Math.max(0,1-Math.abs(now-x.p)/((x.e-x.b)/2)),g=document.createElementNS(NS,'g');
+  g.setAttribute('class','ecl-sh');
+  const red=!x.sun&&x.kind==='total'&&f>.6;
+  const dx=28*(1-f*(x.kind==='total'?1:x.ob));
+  g.innerHTML=x.kind==='penumbral'?'<circle cx="0" cy="0" r="14" fill="#1a1a30" opacity="'+(f*.3).toFixed(2)+'"/>':'<clipPath id="eclc"><circle cx="'+cx+'" cy="'+cy+'" r="14.3"/></clipPath><circle clip-path="url(#eclc)" cx="'+(cx+dx)+'" cy="'+cy+'" r="14.5" fill="'+(red?'#8a2a12':'#0a0d1c')+'" opacity="'+(red?.85:.95)+'"/>';
+  G.appendChild(g);
+ }
+}
+const s=document.createElement('script');s.src=URL_;s.crossOrigin='anonymous';
+s.onload=()=>{A=window.Astronomy;document.querySelectorAll('.ecl-box').forEach(x=>x.remove());inject();paint()};
+document.head.appendChild(s);
+new MutationObserver(inject).observe(document.body,{childList:true,subtree:true});
+const M=document.getElementById('hxMoon');if(M)new MutationObserver(r=>{if(r.some(m=>[...m.addedNodes].some(n=>!n.classList.contains('ecl-sh'))))paint()}).observe(M,{childList:true});
+setInterval(()=>{if(!document.hidden)paint()},60000);
+})();</script>
 </body></html>
