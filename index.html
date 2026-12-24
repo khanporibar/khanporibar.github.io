@@ -5329,15 +5329,15 @@ snow-ground{position:absolute;left:0;right:0;bottom:0;height:42%;pointer-events:
 html.tvopen{overflow:hidden}html.tvopen #hdr{visibility:hidden}html.tvopen #hdr *{animation-play-state:paused!important}
 </style>
 <script id="winter-frost">(function(){
-var SEL='#hdr,.top button,#askCard,#tk,.tabs button,.bdc,.tv-c,.pxh,.pxsg>*,.pxc';
-function art(w,r){
+var SEL='#hdr,.top button,#askCard,#tk,.tabs button,.bdc,.tv-c,.pxh,.pxsg>*,.pxc,.stats>div,#tree .n';
+function art(w,r,thin){
  var k=0,rnd=function(){k++;var v=Math.sin(k*91.7+w)*4375.5;return v-Math.floor(v)};
  r=Math.min(r,w/3,30);
  var y=Math.round(r*.45)+3,d='M0 '+(r*.8+4)+'Q'+r*.12+' '+r*.12+' '+r+' 0H'+(w-r)+'Q'+(w-r*.12)+' '+r*.12+' '+w+' '+(r*.8+4),x=w,ice='',dots='';
  d+='Q'+(w-r*.35)+' '+y+' '+(w-r)+' 9';x=w-r;
  while(x>r+1){var s=Math.min(x-r,12+rnd()*24),dp=6+rnd()*9;
   d+='C'+(x-s*.2)+' '+dp+' '+(x-s*.8)+' '+(dp+2)+' '+(x-s)+' '+(6+rnd()*3);
-  if(w>90&&rnd()>.45){var ix=x-s/2,len=7+rnd()*14;
+  if(!thin&&w>90&&rnd()>.45){var ix=x-s/2,len=7+rnd()*14;
    ice+='<path d="M'+(ix-2.6)+' 8Q'+(ix-.8)+' '+(len*.7+6)+' '+ix+' '+(len+9)+'Q'+(ix+.8)+' '+(len*.7+6)+' '+(ix+2.6)+' 8Z" fill="url(#i)"/>'}
   x-=s}
  d+='Q'+r*.35+' '+y+' 0 '+(r*.8+4)+'Z';
@@ -5350,8 +5350,9 @@ function draw(e){
  if(!c){c=document.createElement('snow-cap');c.setAttribute('aria-hidden','true');
   if(getComputedStyle(e).position==='static')e.style.position='relative';e.appendChild(c)}
  if(c._w===w)return;c._w=w;
- c.style.width=w+'px';c.style.height='40px';
- c.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(art(w,parseFloat(getComputedStyle(e).borderTopLeftRadius)||10))+'")';
+ var thin=e.matches('.n,.stats>div');if(thin){c.style.backgroundSize=w+'px 22px';c.style.filter='none';if(getComputedStyle(e).overflowY==='visible')c.style.top='-5px'}
+ c.style.width=w+'px';c.style.height=thin?'22px':'40px';
+ c.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(art(w,parseFloat(getComputedStyle(e).borderTopLeftRadius)||10,thin))+'")';
 }
 var ro=new ResizeObserver(function(l){l.forEach(function(x){draw(x.target)})}),seen=new WeakSet(),t=0;
 function scan(){t=0;document.querySelectorAll(SEL).forEach(function(e){if(!seen.has(e)){seen.add(e);ro.observe(e)}draw(e)})}
