@@ -5242,4 +5242,130 @@ html.lite #dc .px.pxown *,html.lite #dc .px.pxown *::before,html.lite #dc .px.px
 <style id="travel-css">#v10 svg,.tv-prof svg{display:block;width:100%;border-radius:18px}.tv-c{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}.tv-c input,.tv-c select,#tvadd{box-sizing:border-box;width:100%;min-height:46px;margin-top:8px}.tv-c label{display:block;margin-top:8px;font-size:13px}.tv-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.tv-row small{display:block;opacity:.8}.tv-row button{width:44px;flex:none}.tv-map{margin-top:8px}.tv-chips{display:flex;gap:6px;margin:8px 0}.tv-chips button{flex:1;min-height:44px}.tv-ov{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px}.tv-pop{width:100%;max-width:360px;max-height:80vh;overflow:auto}.tv-pop button{width:44px;min-height:44px}.tv-pop h3{margin:10px 0 4px}#v10 summary{font-weight:700;min-height:32px;cursor:pointer}#v10 input:not([type=checkbox]){background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:0 10px}.tv-bar{height:8px;border-radius:9px;background:#24345c;margin:8px 0}.tv-bar i{display:block;height:8px;border-radius:9px;background:linear-gradient(90deg,#38d9ff,#ffd166)}
 .av2.tv-away,.pxav.tv-away{position:relative;overflow:visible!important}.av2.tv-away::after{content:"✈️";position:absolute;right:-5px;top:-5px;font-size:14px}#dc .pxh .pxav.tv-away::after{content:"✈️"!important;display:block!important;position:absolute;right:-10px;top:-10px;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:#2563eb;z-index:3;font-size:16px}
 .tv-tw{animation:tvtw 2.4s ease-in-out infinite}@keyframes tvtw{50%{opacity:.2}}.tv-run{animation:tvrun 1.2s linear infinite}@keyframes tvrun{to{stroke-dashoffset:-42}}.tv-fly{animation:tvfly 6s linear infinite}@keyframes tvfly{from{transform:translate(-60px,130px) rotate(-14deg)}to{transform:translate(430px,10px) rotate(-14deg)}}@media (prefers-reduced-motion:reduce){.tv-tw,.tv-run,.tv-fly{animation:none}}</style>
+<script id="winter-snow">(function(){
+var R=document.documentElement,mq=matchMedia('(prefers-reduced-motion:reduce)');
+var c=document.createElement('canvas');c.setAttribute('aria-hidden','true');c.setAttribute('popover','manual');
+c.style.cssText='position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent;max-width:none;max-height:none;overflow:hidden;pointer-events:none;z-index:96';
+document.body.appendChild(c);
+var x=c.getContext('2d'),W,H,F=[],P=[],last=0,dn=-1,wx=null,S={fall:0,cap:0,melt:false,shine:false};
+function size(){var d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+size();addEventListener('resize',size);
+for(var i=0;i<100;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.2,v:18+Math.random()*32,p:Math.random()*6.28});
+
+function decide(){
+ var L=window.hxLoc||{},south=+L.la<0,off=wx?wx.utc_offset_seconds:-new Date().getTimezoneOffset()*60;
+ var d=new Date(Date.now()+off*1000),h=d.getUTCHours()+d.getUTCMinutes()/60,m=d.getUTCMonth()+1,md=m*100+d.getUTCDate();
+ var tm=function(s){return +s.slice(11,13)+ +s.slice(14,16)/60};
+ var cur=wx?wx.current:{},rise=6.5,set=17.5,T=cur.temperature_2m,wc=cur.weather_code||0;
+ if(wx&&wx.daily.sunrise[0]){rise=tm(wx.daily.sunrise[0]);set=tm(wx.daily.sunset[0])}
+ var test=(location.hash.match(/snow=(\w+)/)||[])[1];
+ var winter=south?(m>=6&&m<=8):Intl.DateTimeFormat().resolvedOptions().timeZone==='Asia/Dhaka'?(md>=1216||md<=213):(m===12||m<=2);
+ var real=(wc>=71&&wc<=77)||wc===85||wc===86,rain=(wc>=51&&wc<=67)||(wc>=80&&wc<=82)||wc>=95;
+ var cloudy=cur.cloud_cover>=70||wc===45||wc===48;
+ if(test){h={night:23,morning:rise+1,melt:rise+4,noon:12.5,rain:12}[test];winter=true;rain=test==='rain';cloudy=false;real=false;T=15}
+ var v;
+ if(rain)v=[0,0];
+ else if(real)v=[1,1];
+ else if(!(winter&&!(T>24))&&!(T<=2))v=[0,0];
+ else if(h<rise||h>=set+1)v=[1,1];
+ else if(h<rise+3)v=[.35,1,0,1];
+ else if(h<rise+5&&!cloudy)v=[0,.55,1];
+ else if(h>=set-1)v=[.4,.4];
+ else v=cloudy?[.2,.5,1]:[0,0];
+ if(v[1]&&T<=0)v[1]=Math.max(v[1],.8);
+ if(T<=5)v[0]=Math.min(1,v[0]*1.3);
+ S={fall:v[0],cap:v[1],melt:!!v[2],shine:!!v[3]};
+ R.style.setProperty('--snow',S.cap);R.style.setProperty('--snowo',S.cap?Math.min(1,S.cap+.3):0);
+ R.style.setProperty('--snowt',rain?'4s':'40s');
+ var hd=document.getElementById('hdr');
+ if(hd&&!hd.querySelector('snow-ground')){if(getComputedStyle(hd).position==='static')hd.style.position='relative';hd.appendChild(document.createElement('snow-ground'))}
+}
+function load(){
+ var L=window.hxLoc;if(!L){setTimeout(load,4000);return}
+ fetch('https://api.open-meteo.com/v1/forecast?latitude='+L.la+'&longitude='+L.lo+'&current=temperature_2m,weather_code,cloud_cover&daily=sunrise,sunset&forecast_days=1&timezone=auto')
+ .then(function(r){return r.json()}).then(function(j){if(j.current){wx=j;decide()}}).catch(function(){});
+}
+setTimeout(decide,1500);setTimeout(load,3000);setInterval(load,900000);setInterval(decide,60000);addEventListener('hashchange',decide);
+
+function bit(px,py,vx,vy,r,col){if(P.length<150)P.push({x:px,y:py,vx:vx,vy:vy,r:r,a:1,c:col})}
+addEventListener('pointerdown',function(e){
+ if(mq.matches||R.classList.contains('lite'))return;
+ document.querySelectorAll('snow-cap').forEach(function(s){
+  var b=s.parentNode.getBoundingClientRect();
+  if(!S.cap||!b.width||e.clientX<b.left||e.clientX>b.right||e.clientY<b.top-10||e.clientY>b.top+18)return;
+  for(var i=0;i<26;i++)bit(e.clientX+(Math.random()-.5)*50,b.top+Math.random()*8,(Math.random()-.5)*60,Math.random()*30,1+Math.random()*2.5,'#fff');
+  s.style.opacity='0';setTimeout(function(){s.style.opacity=''},5000);
+ });
+},{passive:true,capture:true});
+
+function draw(t){
+ requestAnimationFrame(draw);
+ if(t-last<32)return;var s=Math.min(.05,(t-last)/1000);last=t;
+ var off=document.hidden||mq.matches||R.classList.contains('lite')||R.classList.contains('lite2');
+ c.style.visibility=off?'hidden':'';if(off)return;
+ var k=document.querySelectorAll('dialog[open]').length;
+ if(k!==dn&&c.showPopover){dn=k;try{if(c.matches(':popover-open'))c.hidePopover();c.showPopover()}catch(e){}}
+ x.clearRect(0,0,W,H);
+ var light=R.dataset.theme==='light',n=Math.round(S.fall*Math.min(100,W/5));
+ x.globalAlpha=.75;x.fillStyle=light?'#789fd2':'#fff';x.beginPath();
+ for(var i=0;i<n;i++){var f=F[i];f.y+=f.v*s;f.p+=s;f.x+=Math.sin(f.p)*12*s;
+  if(f.y>H+4){f.y=-4;f.x=Math.random()*W}
+  x.moveTo(f.x+f.r,f.y);x.arc(f.x,f.y,f.r,0,6.29)}
+ x.fill();
+ if(S.melt&&S.cap&&Math.random()<.12){var q=document.querySelectorAll('snow-cap'),e=q[Math.random()*q.length|0];
+  if(e){var b=e.parentNode.getBoundingClientRect();if(b.width&&b.top>0&&b.top<H)bit(b.left+8+Math.random()*(b.width-16),b.top+8,0,10,1.8,'#9fd0ff')}}
+ if(S.shine&&Math.random()<.15){var q2=document.querySelectorAll('snow-cap'),e2=q2[Math.random()*q2.length|0];
+  if(e2){var b2=e2.parentNode.getBoundingClientRect();if(b2.width)bit(b2.left+Math.random()*b2.width,b2.top+Math.random()*4,0,-60*s,1.6,'#fff6c8')}}
+ P=P.filter(function(p){p.vy+=(p.c==='#fff6c8'?0:160)*s;p.x+=p.vx*s;p.y+=p.vy*s;p.a-=s*.9;if(p.a<=0)return false;
+  x.globalAlpha=p.a;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,6.29);x.fill();return true});
+}
+requestAnimationFrame(draw);
+})();</script>
+<style id="frost-css">
+snow-cap{position:absolute!important;left:-1px;top:-1px;display:block!important;pointer-events:none!important;z-index:2;margin:0!important;padding:0!important;background:no-repeat 0 0;transform-origin:50% 0;transform:scaleY(var(--snow,0));opacity:var(--snowo,0);transition:transform var(--snowt,40s),opacity var(--snowt,8s);filter:drop-shadow(0 2px 2px rgba(0,10,40,.45))}
+#v10.tvfull:not(.hide){position:fixed;inset:0;z-index:95;overflow-y:auto;overscroll-behavior:contain;margin:0;background:var(--bg);padding:calc(8px + env(safe-area-inset-top,0px)) 12px calc(20px + env(safe-area-inset-bottom,0px))}
+snow-ground{position:absolute;left:0;right:0;bottom:0;height:42%;pointer-events:none;border-radius:inherit;background:linear-gradient(transparent,rgba(240,248,255,.7));opacity:var(--snow,0);transition:opacity var(--snowt,40s)}
+#tvback{display:none}#v10.tvfull #tvback{display:block;margin:0 0 10px}
+html.tvopen{overflow:hidden}html.tvopen #hdr{visibility:hidden}html.tvopen #hdr *{animation-play-state:paused!important}
+</style>
+<script id="winter-frost">(function(){
+var SEL='#hdr,.top button,#askCard,#tk,.tabs button,.bdc,.tv-c,.pxh,.pxsg>*,.pxc';
+function art(w,r){
+ var k=0,rnd=function(){k++;var v=Math.sin(k*91.7+w)*4375.5;return v-Math.floor(v)};
+ r=Math.min(r,w/3,30);
+ var y=Math.round(r*.45)+3,d='M0 '+(r*.8+4)+'Q'+r*.12+' '+r*.12+' '+r+' 0H'+(w-r)+'Q'+(w-r*.12)+' '+r*.12+' '+w+' '+(r*.8+4),x=w,ice='',dots='';
+ d+='Q'+(w-r*.35)+' '+y+' '+(w-r)+' 9';x=w-r;
+ while(x>r+1){var s=Math.min(x-r,12+rnd()*24),dp=6+rnd()*9;
+  d+='C'+(x-s*.2)+' '+dp+' '+(x-s*.8)+' '+(dp+2)+' '+(x-s)+' '+(6+rnd()*3);
+  if(w>90&&rnd()>.45){var ix=x-s/2,len=7+rnd()*14;
+   ice+='<path d="M'+(ix-2.6)+' 8Q'+(ix-.8)+' '+(len*.7+6)+' '+ix+' '+(len+9)+'Q'+(ix+.8)+' '+(len*.7+6)+' '+(ix+2.6)+' 8Z" fill="url(#i)"/>'}
+  x-=s}
+ d+='Q'+r*.35+' '+y+' 0 '+(r*.8+4)+'Z';
+ for(var j=0;j<w/14;j++)dots+='<circle cx="'+(r+rnd()*(w-2*r))+'" cy="'+(1.5+rnd()*5)+'" r="'+(.4+rnd()*.7)+'" fill="#fff"/>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="40"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="14" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset=".55" stop-color="#eef6ff"/><stop offset="1" stop-color="#a9c8ec"/></linearGradient><linearGradient id="i" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e8f4ff"/><stop offset="1" stop-color="#9fd0ff" stop-opacity=".35"/></linearGradient></defs>'+ice+'<path d="'+d+'" fill="url(#s)"/>'+dots+'</svg>';
+}
+function draw(e){
+ var c=e.querySelector(':scope>snow-cap'),w=e.offsetWidth;
+ if(!w)return;
+ if(!c){c=document.createElement('snow-cap');c.setAttribute('aria-hidden','true');
+  if(getComputedStyle(e).position==='static')e.style.position='relative';e.appendChild(c)}
+ if(c._w===w)return;c._w=w;
+ c.style.width=w+'px';c.style.height='40px';
+ c.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(art(w,parseFloat(getComputedStyle(e).borderTopLeftRadius)||10))+'")';
+}
+var ro=new ResizeObserver(function(l){l.forEach(function(x){draw(x.target)})}),seen=new WeakSet(),t=0;
+function scan(){t=0;document.querySelectorAll(SEL).forEach(function(e){if(!seen.has(e)){seen.add(e);ro.observe(e)}draw(e)})}
+new MutationObserver(function(){if(!t)t=setTimeout(scan,250)}).observe(document.body,{childList:true,subtree:true});
+scan();
+})();</script>
+<script id="travel-page">(function(){
+var v=document.getElementById('v10'),b=document.getElementById('t10');if(!v||!b)return;
+var home=v.parentNode,mark=document.createComment('v10'),y=0,R=document.documentElement;
+var bk=document.createElement('button');bk.id='tvback';bk.type='button';bk.className='alt';bk.textContent='‹ ফিরে যান';v.prepend(bk);
+function open(){if(v.classList.contains('tvfull'))return;y=scrollY;home.insertBefore(mark,v);document.body.appendChild(v);v.classList.add('tvfull');R.classList.add('tvopen');v.scrollTop=0;try{history.pushState({tv:1},'',location.href)}catch(e){}}
+function close(){if(!v.classList.contains('tvfull'))return;v.classList.remove('tvfull');R.classList.remove('tvopen');mark.replaceWith(v);var t=document.getElementById('t1');if(t)t.click();scrollTo(0,y)}
+b.addEventListener('click',open);
+bk.onclick=function(){if(history.state&&history.state.tv)history.back();else close()};
+addEventListener('popstate',function(){if(!document.querySelector('dialog[open]'))close()});
+})();</script>
 </body></html>
